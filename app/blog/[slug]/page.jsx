@@ -149,6 +149,17 @@ export default async function BlogArticlePage({ params }) {
             </section>
           )}
 
+          {post.kind === 'alternative' && post.sources?.length > 0 && (
+            <section className="mt-12" aria-labelledby="sources-h">
+              <h2 id="sources-h" className="text-base font-bold mb-3" style={{ color: 'var(--ink)' }}>Sources</h2>
+              <ul className="text-sm space-y-1.5 break-words" style={{ color: 'var(--muted)' }}>
+                {post.sources.map((u) => (
+                  <li key={u}><a className="bp-inline-link" href={u} target="_blank" rel="noopener noreferrer nofollow">{u.replace(/^https?:\/\/(www\.)?/, '')}</a></li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {more.length > 0 && (
             <section className="mt-14" aria-labelledby="more-stories">
               <h2 id="more-stories" className="text-xl md:text-2xl font-bold tracking-tight mb-5" style={{ color: 'var(--ink)' }}>
