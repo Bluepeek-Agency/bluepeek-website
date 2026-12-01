@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { SITE } from '../../lib/site'
-import { GUIDE_POSTS, CLIENT_POSTS } from '../../lib/blog'
+import { GUIDE_POSTS, CLIENT_POSTS, ALTERNATIVE_POSTS } from '../../lib/blog'
+import { ALTERNATIVE_GROUPS } from '../../lib/posts/alternatives'
 import { HUBS, HUB_ORDER } from '../../lib/hubs'
 import SiteHeader from '../../components/site/SiteHeader'
 import SiteFooter from '../../components/site/SiteFooter'
@@ -53,6 +54,34 @@ export default function BlogIndexPage() {
               </Link>
             ))}
           </div>
+
+          <section id="alternatives" className="mt-24" aria-labelledby="alternatives-h">
+            <h2 id="alternatives-h" className="text-2xl md:text-4xl font-bold tracking-tight mb-4" style={{ color: 'var(--ink)' }}>
+              Comparing website providers?
+            </h2>
+            <p className="text-base md:text-lg max-w-2xl mb-12" style={{ color: 'var(--text)' }}>
+              Honest side-by-sides of Bluepeek against the agencies, subscription providers and AI website builders Australian businesses ask us about.
+            </p>
+            {ALTERNATIVE_GROUPS.map((g) => {
+              const posts = ALTERNATIVE_POSTS.filter((p) => p.group === g.id)
+              if (!posts.length) return null
+              return (
+                <div key={g.id} className="mb-12">
+                  <h3 className="text-lg font-bold tracking-tight mb-4" style={{ color: 'var(--ink)' }}>{g.label}</h3>
+                  <ul className="grid md:grid-cols-2 gap-3">
+                    {posts.map((p) => (
+                      <li key={p.slug}>
+                        <Link href={`/blog/${p.slug}`} className="card block p-5 h-full" style={{ borderRadius: '8px' }}>
+                          <strong className="block mb-1" style={{ color: 'var(--ink)' }}>{p.group === 'pricing' ? `${p.competitor} pricing` : p.group === 'exit' ? `Leaving ${p.competitor}` : `${p.competitor} alternative`}</strong>
+                          <span className="text-sm" style={{ color: 'var(--muted)' }}>{p.blurb}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            })}
+          </section>
 
           {CLIENT_POSTS.length > 0 && (
             <section id="client-stories" className="mt-24" aria-labelledby="client-stories-h">
