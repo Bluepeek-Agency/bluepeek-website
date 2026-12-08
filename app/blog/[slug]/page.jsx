@@ -14,6 +14,8 @@ import ContentBlocks from '../../../components/site/ContentBlocks'
 import RichText, { plainText } from '../../../components/site/RichText'
 import { linkFor } from '../../../lib/growth'
 
+const withBrand = (t) => (t.length + 11 <= 65 ? `${t} | Bluepeek` : t)
+
 export function generateStaticParams() {
   return BLOG_POSTS.map((p) => ({ slug: p.slug }))
 }
@@ -24,7 +26,8 @@ export async function generateMetadata({ params }) {
   if (!post) return {}
   const path = `/blog/${slug}`
   return {
-    title: { absolute: `${post.metaTitle || post.title} | Bluepeek` },
+    // Google cuts titles off at about 60-65 characters. Keep the brand only when it fits.
+    title: { absolute: withBrand(post.metaTitle || post.title) },
     description: post.description,
     alternates: { canonical: path },
     openGraph: {
