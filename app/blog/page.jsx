@@ -9,7 +9,7 @@ import SiteFooter from '../../components/site/SiteFooter'
 import EnquireWidget from '../../components/EnquireWidget'
 
 export const metadata = {
-  title: 'Guides and Client Stories: Local SEO, Websites, Ads & AI',
+  title: 'Guides & Client Stories: Local SEO, Websites & Ads',
   description: 'Practical guides for Australian business owners, and local SEO stories from the businesses we build for in the Gold Coast, Perth, Melbourne, Sydney and beyond.',
   alternates: { canonical: '/blog' },
   openGraph: {
