@@ -26,7 +26,10 @@ import { parseReviewFeed, REVIEWS_FEED_URL } from '../lib/review-feed'
 // organisation schema's sameAs links to the real Business Profile.
 async function getLiveProfile() {
   try {
-    const res = await fetch(REVIEWS_FEED_URL, { next: { revalidate: 300 }, signal: AbortSignal.timeout(3000) })
+    // Daily. The layout wraps every page, so this timer is the ceiling for all of
+    // them: at 300 the whole site was rebuilt every five minutes. Visitors still
+    // get fresh reviews, because ReviewProvider refetches in the browser.
+    const res = await fetch(REVIEWS_FEED_URL, { next: { revalidate: 86400 }, signal: AbortSignal.timeout(3000) })
     if (!res.ok) return null
     const j = await res.json()
     return parseReviewFeed(j)
