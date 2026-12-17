@@ -24,7 +24,6 @@ const OTHER_SITES = [
   { title: "Artisan Concrete", where: "Stoneville, WA", url: "https://artisanconcretewa.com.au", image: '/bottom/wall/artisan-concrete.webp' },
   { title: "Attention Detailing", where: "Nerang", url: "https://attentiondetailing.com.au", image: '/bottom/wall/attention-detailing.webp' },
   { title: "B Yoga", where: "Shepparton", url: "https://www.byoga.com.au", image: '/bottom/wall/b-yoga.webp' },
-  { title: "Beauty Escape", where: "Massage & waxing", url: "https://beautyescapemassage.com.au", image: '/bottom/wall/beauty-escape.webp' },
   { title: "Bo Butcher", where: "Girrawheen, WA", url: "https://www.bobutcher.com.au", image: '/bottom/wall/bo-butcher.webp' },
   { title: "Ceramics Gold Coast", where: "Gold Coast", url: "https://ceramicsgoldcoast.com.au", image: '/bottom/wall/ceramics-gold-coast.webp' },
   { title: "Coastal 2PAC", where: "Molendinar", url: "https://coastal2pac.com.au", image: '/screenshots/gallery-20261102/coastal.webp' },

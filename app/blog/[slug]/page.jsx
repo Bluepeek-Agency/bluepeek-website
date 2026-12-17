@@ -95,7 +95,7 @@ export default async function BlogArticlePage({ params }) {
 
           {client && (
             <aside className="card p-5 mb-12 flex flex-col sm:flex-row gap-5 items-start" style={{ borderRadius: '12px' }} aria-label="About this client">
-              {shot && (
+              {shot && client.url && (
                 <a href={client.url} target="_blank" rel="noopener noreferrer" className="block shrink-0 w-full sm:w-56 overflow-hidden" style={{ borderRadius: '8px' }}>
                   <Image src={shot} alt={`${client.name} website, built by Bluepeek`} width={960} height={600} sizes="(max-width: 640px) 100vw, 224px" className="w-full h-auto" />
                 </a>
@@ -105,7 +105,7 @@ export default async function BlogArticlePage({ params }) {
                 <p className="text-lg font-bold mb-1" style={{ color: 'var(--ink)' }}>{client.name}</p>
                 <p className="mb-3">{client.trade}{client.suburb ? ` · ${client.suburb}, ${client.state}` : ''}</p>
                 <p className="flex flex-wrap gap-x-5 gap-y-1">
-                  <a className="bp-inline-link" href={client.url} target="_blank" rel="noopener noreferrer">{client.url.replace(/^https?:\/\/(www\.)?/, '')} ↗</a>
+                  {client.url && <a className="bp-inline-link" href={client.url} target="_blank" rel="noopener noreferrer">{client.url.replace(/^https?:\/\/(www\.)?/, '')} ↗</a>}
                   {client.work && <Link className="bp-inline-link" href={`/work/${client.work}`}>Read the case study</Link>}
                   {hub && <Link className="bp-inline-link" href={hub.path}>Web design in {hub.label === 'Australia-wide' ? 'Australia' : hub.label}</Link>}
                 </p>
