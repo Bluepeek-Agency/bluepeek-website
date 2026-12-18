@@ -4,70 +4,8 @@ import { fetchResults, RESULTS_REFRESH_MS, resultDate, weeklySummary } from '../
 import { openEnquire } from '../../lib/enquire'
 import { Headline, Eyebrow } from './parts'
 import s from './Websites.module.css'
-import { FEATURED_SITES } from '../../lib/site'
+import IndustryWheel from './IndustryWheel'
 
-/**
- * 1 · Websites & local SEO. Three beats, one idea each:
- *   1  Pinned: a real client site scrolls inside a large browser window while
- *      another real client's mobile site sits on a phone in front of it.
- *   2  The proof, as numerals bigger than the headline (sourced).
- *   3  Full-bleed street map of Nerang (OpenStreetMap) with a Maps rank grid
- *      that climbs to the top as it rises into view. Labelled as an example.
- */
-
-// Every live client site. Add a new one here (screenshot in /public) and the wall grows.
-const OTHER_SITES = [
-  { title: "A Grade Tyre & Auto", where: "Nerang", url: "https://agradeauto.com.au", image: '/bottom/wall/a-grade-tyre-auto.webp' },
-  { title: "Airborne Suspension & Mechanical", where: "Malaga, WA", url: "https://www.airbornesuspensionandmechanical.com.au", image: '/screenshots/gallery-20261102/airborne.webp' },
-  { title: "Adiza Hair Collections", where: "Wagga Wagga", url: "https://adizahaircollections.com.au", image: '/screenshots/gallery-20261102/adiza.webp' },
-  { title: "Anytime Laser & Beauty", where: "Liverpool, Sydney", url: "https://anytimelaser.com.au", image: '/bottom/wall/anytime-laser-beauty.webp' },
-  { title: "Artisan Concrete", where: "Stoneville, WA", url: "https://artisanconcretewa.com.au", image: '/bottom/wall/artisan-concrete.webp' },
-  { title: "Attention Detailing", where: "Nerang", url: "https://attentiondetailing.com.au", image: '/bottom/wall/attention-detailing.webp' },
-  { title: "B Yoga", where: "Shepparton", url: "https://www.byoga.com.au", image: '/bottom/wall/b-yoga.webp' },
-  { title: "Bo Butcher", where: "Girrawheen, WA", url: "https://www.bobutcher.com.au", image: '/bottom/wall/bo-butcher.webp' },
-  { title: "Ceramics Gold Coast", where: "Gold Coast", url: "https://ceramicsgoldcoast.com.au", image: '/bottom/wall/ceramics-gold-coast.webp' },
-  { title: "Coastal 2PAC", where: "Molendinar", url: "https://coastal2pac.com.au", image: '/screenshots/gallery-20261102/coastal.webp' },
-  { title: "D Wright Painting & Decorating", where: "Heathridge, WA", url: "https://dwrightpaintinganddecorating.com.au", image: '/bottom/wall/d-wright-painting-decorating.webp' },
-  { title: "Egg Decorating Supplies", where: "Gold Coast", url: "https://www.eggdecoratingsupplies.com.au", image: '/bottom/wall/egg-decorating-supplies.webp' },
-  { title: "Empire Cuts", where: "Taigum, QLD", url: "https://empirecuts.com.au", image: '/bottom/wall/empire-cuts.webp' },
-  { title: "Fair Dinkum Drainage", where: "Nerang", url: "https://fairdinkumdrainage.com.au", image: '/bottom/wall/fair-dinkum-drainage.webp' },
-  { title: "Fastbraking Nerang", where: "Nerang", url: "https://nerangcarservice.com.au", image: '/bottom/wall/fastbraking-nerang.webp' },
-  { title: "Freddy's Auto Care", where: "Craigieburn, VIC", url: "https://freddysautocare.com.au", image: '/bottom/wall/freddy-s-auto-care.webp' },
-  { title: "GM Auto Mechanics", where: "Southport", url: "https://gmautomechanics.com.au", image: '/bottom/wall/gm-auto-mechanics.webp' },
-  { title: "Granville Auto", where: "Granville, NSW", url: "https://granvilleautomechanic.com.au", image: '/bottom/wall/granville-auto.webp' },
-  { title: "Harmony Home Massage", where: "Sippy Downs", url: "https://harmonyhomemassage.com.au", image: '/bottom/wall/harmony-home-massage.webp' },
-  { title: "Jasmine Health & Spa", where: "Ascot, WA", url: "https://jasminehealthandspa.com.au", image: '/bottom/wall/jasmine-health-spa.webp' },
-  { title: "Kartech Automotive", where: "Automotive", url: "https://kartechautomotive.com.au", image: '/bottom/wall/kartech-automotive.webp' },
-  { title: "Krakin Automotive", where: "Automotive", url: "https://krakinautomotive.com.au", image: '/bottom/wall/krakin-automotive.webp' },
-  { title: "Lazer Lures", where: "Fishing lures", url: "https://www.lazerlures.com.au", image: '/bottom/wall/lazer-lures.webp' },
-  { title: "Lui's Mechanical Repairs", where: "Hamilton Hill, WA", url: "https://luismechanicalrepairs.com.au", image: '/bottom/wall/lui-s-mechanical-repairs.webp' },
-  { title: "Malaga Smash Repair", where: "Malaga, WA", url: "http://www.malagasmashrepair.com.au/", image: '/bottom/wall/malaga-smash-repair.webp' },
-  { title: "Marlin Glass Fencing", where: "Hervey Bay", url: "https://marlinsglassfencing.com.au", image: '/bottom/wall/marlin-glass-fencing.webp' },
-  { title: "Renz Auto Panel Repairs", where: "Malaga, WA", url: "https://renzautopanelrepairs.com.au", image: '/bottom/wall/renz-auto-panel-repairs.webp' },
-  { title: "Rodano Flowers", where: "Wattleup, WA", url: "https://rodanoflowers.com.au", image: '/bottom/wall/rodano-flowers.webp' },
-  { title: "Signmakers Gold Coast", where: "Burleigh Heads", url: "https://www.signmakers.com.au", image: '/bottom/wall/signmakers-gold-coast.webp' },
-  { title: "SPR Performance", where: "Queensland", url: "https://sprperformance.com.au", image: '/bottom/wall/spr-performance.webp' },
-  { title: "S.T.S.B Gardening", where: "Albury", url: "https://stsbgardening.com.au", image: '/bottom/wall/s-t-s-b-gardening.webp' },
-  { title: "Superior Garage", where: "Malaga, WA", url: "https://superiorgarage.com.au", image: '/screenshots/gallery-20261102/superior.webp' },
-  { title: "Super Painting", where: "Maddington, WA", url: "https://superpaintingwa.com.au", image: '/bottom/wall/super-painting.webp' },
-  { title: "Textured Barber Lounge", where: "Beeliar, WA", url: "https://www.texturedbarberlounge.com.au", image: '/bottom/wall/textured-barber-lounge.webp' },
-  { title: "The Blend Boss Barber Shop", where: "Spearwood, WA", url: "https://theblendbossbarbershop.com.au", image: '/bottom/wall/the-blend-boss-barber-shop.webp' },
-  { title: "True Shine Painters", where: "Werribee, VIC", url: "https://www.trueshinepainters.com.au", image: '/bottom/wall/true-shine-painters.webp' },
-  { title: "Union Road Mechanic", where: "Invergordon, VIC", url: "https://unionroadmechanic.com.au", image: '/bottom/wall/union-road-mechanic.webp' },
-  { title: "Westside Cycles", where: "Adelaide", url: "https://www.westsidecycle.com.au", image: '/bottom/wall/westside-cycles.webp' },
-  { title: "Whitech Utility Locates", where: "East Perth", url: "https://whitech.net.au", image: '/bottom/wall/whitech-utility-locates.webp' },
-  { title: "A S Panel Repair", where: "Southport", url: "https://www.aspanelrepair.com.au", image: '/bottom/wall/a-s-panel-repair.webp' },
-]
-// Lead every row with freshly captured selected work, then the wider collection.
-const domain = url => new URL(url).hostname.replace(/^www\./, '')
-const SITES = [
-  ...FEATURED_SITES.map(site => ({ ...site, where: site.location })),
-  ...OTHER_SITES.filter(site => !FEATURED_SITES.some(featured => domain(featured.url) === domain(site.url))),
-]
-const ROWS = [0, 1, 2, 3].map(r => SITES.filter((_, i) => i % 4 === r))
-
-// Real weekly enquiry counts from BluePeek Forms (genuine submissions only,
-// BluePeek's own site excluded), complete weeks starting Monday 8 June 2026.
 const WEEKS = [2, 3, 12, 14, 11, 19, 29, 18, 24, 30, 29, 41, 42, 48, 48, 65, 75, 99]
 const FALLBACK_WEEKS = WEEKS.map((count, i) => ({ start: new Date(Date.UTC(2026, 5, 8 + i * 7)).toISOString().slice(0, 10), count }))
 const TOTAL = 649 // to 14 October 2026, including the part week
@@ -148,29 +86,7 @@ export default function Websites({ results }) {
 
   return (
     <section id="work" className={s.root} aria-labelledby="work-h">
-      {/* Beat 1: the work, all of it. */}
-      <div className={s.wallBeat}>
-        <header className={s.head}>
-          <Eyebrow>1 · Websites &amp; local SEO</Eyebrow>
-          <Headline id="work-h" className={s.title} lead="Websites that get found." dim="Built from scratch, for one business." />
-          <p className={s.count}>{SITES.length} live client sites and counting · hover to pause, tap to visit</p>
-        </header>
-        <div className={s.wall}>
-          <div className={s.plane}>
-            {ROWS.map((row, r) => (
-              <div key={r} className={s.row} data-dir={r % 2 ? 'right' : 'left'} style={{ '--dur': `${110 + r * 14}s` }}>
-                {[...row, ...row].map((site, i) => (
-                  <a key={`${site.title}-${i}`} href={site.url} target="_blank" rel="noopener noreferrer" className={s.site} tabIndex={i >= row.length ? -1 : undefined} aria-hidden={i >= row.length ? 'true' : undefined}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={site.image} alt={i >= row.length ? '' : `${site.title} website, built by Bluepeek`} loading="lazy" decoding="async" />
-                    <span className={s.siteCap}><b>{site.title}</b>{site.where}</span>
-                  </a>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <IndustryWheel />
 
       {/* Beat 2: the proof, as real data. */}
       <div className={s.proof}>
