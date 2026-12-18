@@ -1,3 +1,4 @@
+import ServiceGuide, { guides } from '../../components/bottom/ServiceGuide'
 import { notFound } from 'next/navigation'
 import { SERVICES, INDUSTRIES, CASE_STUDIES, u } from '../../lib/site'
 import { SERVICE_CONTENT, industryContent, relatedLinks } from '../../lib/content'
@@ -35,6 +36,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params
   const r = resolve(slug)
   if (!r) return {}
+  if (Object.hasOwn(guides, slug)) return metadataFor(guides[slug], `/${slug}`)
   return metadataFor(r.kind === 'money' ? r.page : r.content, `/${slug}`)
 }
 
@@ -44,6 +46,7 @@ export default async function Page({ params }) {
   if (!r) notFound()
   const path = `/${slug}`
 
+  if (Object.hasOwn(guides, slug)) return <ServiceGuide slug={slug} />
   if (r.kind === 'money') {
     const p = r.page
     const breadcrumb = [{ name: 'Home', href: '/' }, { name: 'Services', href: '/services' }, { name: p.nav, href: path }]
@@ -83,3 +86,4 @@ export default async function Page({ params }) {
     </>
   )
 }
+
