@@ -1,3 +1,4 @@
+import Explore from '../../components/bottom/Explore'
 import Link from 'next/link'
 import SiteHeader from '../../components/site/SiteHeader'
 import SiteFooter from '../../components/site/SiteFooter'
@@ -22,12 +23,12 @@ export default function ServicesPage() {
   return (
     <>
       <SiteHeader />
-      <main className="bp-mp" id="main-content">
+      <main id="main-content"><div className="bp-mp">
         <div className="bp-mp-wrap">
           <header className="bp-mp-hero">
-            <h1>Get found. Get leads. Get chosen.</h1>
-            <p className="bp-mp-lead">Bluepeek helps Australian businesses grow through Google Ads, Meta Ads, high-converting websites, Google Reviews, SEO, social media and AI automation. Each service is one stage of the same system, so the traffic you pay for turns into enquiries, booked jobs and reviews that win the next customer.</p>
-          </header>
+            <h1>Services for Australian businesses</h1>
+            <p className="bp-mp-lead">Explore local search, review collection and call handling. See how each service works and what it costs.</p>
+          </header></div></div><Explore /><div className="bp-mp"><div className="bp-mp-wrap">
           <GrowthSystem title="The Bluepeek growth system" intro="Most businesses need two or three of these, not all five. We start where the biggest leak is." />
 
           <section className="bp-mp-section">
@@ -50,10 +51,11 @@ export default function ServicesPage() {
             <p>Run the <Link className="bp-inline-link" href="/seo-audit">free SEO audit</Link> on your website, or call Jac on <a className="bp-inline-link" href="tel:0402923253">0402 923 253</a>. We will tell you honestly which stage is costing you the most work.</p>
           </section>
         </div>
-      </main>
-      <SiteFooter />
+      </div>
+      </main><SiteFooter />
       <EnquireWidget />
       <JsonLd data={breadcrumbSchema(breadcrumb)} />
     </>
   )
 }
+
