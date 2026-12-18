@@ -1,3 +1,4 @@
+import ServicePreview from './ServicePreview'
 import Explore from './Explore'
 import s from './Explore.module.css'
 import SiteHeader from '../site/SiteHeader'
@@ -14,9 +15,9 @@ const products=[['Review card','39','review-business-card','Keep it in your wall
 export const guides={
  'seo-gold-coast':{
   nav:'Gold Coast SEO',metaTitle:'SEO Gold Coast | Local Search & Google Rankings',
-  h1:'How does your business rank on Google?',
+  headline:'Get found on |Google.',
   metaDescription:'See how Gold Coast SEO works, from indexing service pages to improving Google Maps visibility. Get a free website audit from BluePeek.',
-  lead:'A driver in Molendinar needs a logbook service. What decides whether they find your workshop, open your page and call? Follow their search below.',
+  lead:'See how a search for a logbook service in Molendinar can turn into a workshop booking. Explore the results, then check your own site.',
   price:'Gold Coast · Free website audit',cta:'Check my website',url:'/seo-audit',variant:'seo',
   caption:'Example search · Molendinar',demo:['logbook service Molendinar','Maps  /  Nearby workshops','The driver compares distance, opening hours and reviews.','Organic result  /  Logbook servicing','A service page explains what’s included and how to book.'],
   title:'From a search to a booked job',
@@ -29,9 +30,9 @@ export const guides={
   links:[['Local SEO across Australia','/local-seo'],['Google Business Profile management','/google-business-profile-management'],['See client work','/work']]},
  'google-reviews':{
   nav:'Google review automation',metaTitle:'Automated Google Review Requests by SMS & Email',
-  h1:'Ask for a Google review after every job.',
+  headline:'A review request |after every job.',
   metaDescription:'Automate Google review requests by SMS or email with BluePeek ReviewFlow. Choose the trigger, message and timing. A$40 per month including SMS.',
-  lead:'Choose when to ask, write the message in your own words and let ReviewFlow send the link. Your customer can open Google directly from the message.',
+  lead:'Send a personalised Google review link by SMS or email when a job is complete or an invoice is paid. You choose the timing.',
   price:'A$40/month · SMS included',cta:'Set up review automation',variant:'reviews',
   caption:'Example · ReviewFlow',demo:['Service completed','2.00 pm  /  Job marked complete','The workshop sends the job update to ReviewFlow.','4.00 pm  /  SMS sent','Hi Sam, thanks for bringing your car in today. How did we do? Share your experience on Google.'],
   title:'Set up your review requests',
@@ -43,7 +44,7 @@ export const guides={
   links:[['Open ReviewFlow','https://app.bluepeek.online/reviewflow'],['Download Bluepeek Reviews for iPhone',apple]]},
  'google-review-cards':{
   nav:'NFC Google review cards',metaTitle:'Buy NFC Google Review Cards, Plaques & Stands Australia',
-  h1:'One tap opens your Google review form.',
+  headline:'Google reviews |in one tap.',
   metaDescription:'Buy BluePeek NFC Google review cards from A$39, wall plaques for A$49 and counter stands for A$59. Choose a product and order online in Australia.',
   lead:'Hold the card near a compatible phone. Your customer taps the notification, opens your Google listing and writes their own review.',
   price:'From A$39 · One-off purchase',cta:'Buy the review card',url:shop+'review-business-card',variant:'reviews',
@@ -55,9 +56,9 @@ export const guides={
   links:[['Download the iPhone NFC app',apple],['Browse the full store','https://bluepeekreviews.com/collections/all']]},
  'ai-phone-agents':{
   nav:'AI receptionist',metaTitle:'AI Receptionist Australia | After-Hours Calls & Bookings',
-  h1:'An AI receptionist for the calls you miss.',
+  headline:'An AI receptionist |for missed calls.',
   metaDescription:'BluePeek answers overflow and after-hours calls, takes messages and arranges follow-ups for Australian businesses. A$199/month with no setup fee.',
-  lead:'Keep your business number. Let calls ring through to your team first, then forward unanswered calls to an AI receptionist that knows your hours, services and booking rules.',
+  lead:'Keep your number. When your team is busy or closed, your AI receptionist can answer questions, take messages and book appointments.',
   price:'A$199/month · $0 setup',cta:'Arrange a demo',variant:'ai',
   caption:'Example call · After hours',demo:['Tuesday, 7.42 pm','Caller','“Can I bring the ute in for a service tomorrow morning?”','AI receptionist','“I’m the workshop’s AI assistant. We’re closed now. Can I take your name and number so the team can confirm a time when they open?”'],
   title:'What happens when the phone rings?',
@@ -69,23 +70,25 @@ export const guides={
   links:[['Missed call recovery','/missed-call-recovery'],['Business automation','/ai-automation-australia']]}
 }
 
+for(const g of Object.values(guides)) g.h1=g.headline.replace('|','')
 export default function ServiceGuide({slug}) {
  const g=guides[slug],path='/'+slug
- return <><SiteHeader/><main className={s.guide} id="main-content">
+ return <><SiteHeader/><main className={s.guide} data-service={slug} id="main-content">
  <div className={s.wrap}>
  <header className={s.hero}><div><a className={s.tag} href="/services">Services</a> / {g.nav}
- <h1>{g.h1}</h1><p>{g.lead}</p><strong>{g.price}</strong>
+ <h1>{g.headline.split('|')[0]}<em>{g.headline.split('|')[1]}</em></h1><p>{g.lead}</p><strong>{g.price}</strong>
  <div className={s.actions}><a className={s.button} href={g.url||'#start'}>{g.cta} →</a>
  {slug==='google-reviews'?<a href={flow}>Open ReviewFlow ↗</a>:<a href="#how">How it works ↓</a>}</div></div>
- <div className={s.visual}>{g.demo?<><span>{g.caption}</span><h2>{g.demo[0]}</h2>
- {[1,3].map(i=><div key={i}><b>{g.demo[i]}</b><p>{g.demo[i+1]}</p></div>)}</>:<img src="/bottom/sys/card-black.webp" alt="BluePeek NFC review card"/>}</div></header>
- {!g.demo&&<section className={s.shop}><h2>Choose your review card or display</h2><p>Australian dollars, GST included. Choose colour and quantity in the store.</p><div className={s.tiles}>{products.map(([name,price,id,line])=><a key={id} href={shop+id}><strong>{name}</strong><p>{line}</p><b>Buy for A${price} ↗</b></a>)}</div></section>}
- <section className={s.split} id="how"><h2>{g.title}</h2><div>{g.steps.map(([title,line],i)=><article key={title}><small>0{i+1}</small><div><h3>{title}</h3><p>{line}</p></div></article>)}</div></section>
- <section className={s.bar}><h2>{['google-reviews','google-review-cards'].includes(slug)?'BluePeek apps and tools':'Explore your options'}</h2>{g.links.map(([label,url])=><a key={label} href={url}>{label} ↗</a>)}</section>
- <section className={s.split}><h2>Common questions</h2><div>{g.faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+ <ServicePreview slug={slug} products={products}/></header>
+ {!g.demo&&<section className={s.shop}><h2>Choose your review card or display</h2><p>Australian dollars, GST included. Choose colour and quantity in the store.</p><div className={s.tiles}>{products.map(([name,price,id,line],i)=><a key={id} href={shop+id}><img src={'/bp-'+['card-blue','plaque-blue','stand-black'][i]+'.webp'} loading="lazy" alt={name}/><strong>{name}</strong><p>{line}</p><b>Buy for A${price} ↗</b></a>)}</div></section>}
+ <section className={s.split} id="how"><div className={s.sticky}><span className={s.tag}>How it works</span><h2>{g.title}</h2>{!g.demo&&<img src="/bp-hero-cafe.webp" loading="lazy" alt="BluePeek review display at a café counter"/>}</div><div>{g.steps.map(([title,line],i)=><article key={title}><small>0{i+1}</small><div><h3>{title}</h3><p>{line}</p></div></article>)}</div></section>
+ <section className={s.bar}><h2>{slug==='google-reviews'?'Manage your requests':slug==='google-review-cards'?'Program your own tags':slug==='ai-phone-agents'?'What happens after a call?':'Beyond your website'}</h2>
+ {['google-reviews','google-review-cards'].includes(slug)&&<p>Use ReviewFlow in your browser to manage requests. The free iPhone app lets you read and write NFC tags.</p>}{g.links.map(([label,url])=><a key={label} href={url}>{label} ↗</a>)}</section>
+ <section className={s.split}><div><span className={s.tag}>FAQ</span><h2>Common questions</h2></div><div>{g.faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
  <section className={s.split} id="start"><div><span className={s.tag}>{g.nav}</span><h2>{g.url?.startsWith('https')?'Need help ordering?':g.cta}</h2><p>{g.price}</p></div><LeadForm variant={g.variant} source={path} submitLabel={g.variant==='seo'?'Request my audit':'Contact BluePeek'}/></section>
  </div><Explore except={slug}/></main><SiteFooter/><EnquireWidget/>
  <JsonLd data={serviceSchema({name:g.nav,description:g.metaDescription,path,serviceType:g.nav,area:slug==='seo-gold-coast'?'gold-coast':'australia'})}/>
  <JsonLd data={faqSchema(g.faq.map(([q,a])=>({q,a})))}/>
  <JsonLd data={breadcrumbSchema([{name:'Home',path:'/'},{name:'Services',path:'/services'},{name:g.nav,path}])}/></>
 }
+

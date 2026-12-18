@@ -38,7 +38,7 @@ export default function BottomHalf({ results }) {
       const el = document.getElementById(id)
       if (!el) return
       e.preventDefault()
-      el.scrollIntoView({ behavior: 'instant', block: 'start' })
+      el.scrollIntoView({ behavior: 'auto', block: 'start' })
       history.pushState(null, '', `#${id}`)
     }
     document.addEventListener('click', onClick)
@@ -57,4 +57,5 @@ export default function BottomHalf({ results }) {
     </div>
   )
 }
+
 

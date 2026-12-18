@@ -1,0 +1,46 @@
+.scene{--accent:#1543d4;background:radial-gradient(ellipse at 75% 18%,#b3daff,transparent 60%),linear-gradient(145deg,#e2ecff,#6f97f2);border-radius:30px;display:flex;position:relative;isolation:isolate;flex-direction:column;overflow:hidden;padding:26px;color:#102554;min-width:0}
+.scene:before{content:'';position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff30 1px,transparent 1px),linear-gradient(90deg,#ffffff30 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(135deg,black,transparent)}
+.scene[data-type="ai-phone-agents"]{background:radial-gradient(ellipse at 70% 25%,#4333a7,transparent 62%),#101537;color:white}
+.scene[data-type="google-reviews"]{background:radial-gradient(ellipse at 25% 20%,#e1fff8,transparent 56%),linear-gradient(125deg,#a7f2d9,#479c88);color:#073a32}
+.scene[data-type="google-review-cards"]{background:#f1f2f2;color:#161d32}
+.head,.line,.bottom,.product span,.done,.query{display:flex;align-items:center;gap:10px}
+.head,.bottom,.product span{justify-content:space-between}
+.head,.line,.done,.bottom{font-size:12px;letter-spacing:.04em;font-weight:600}
+.head{text-transform:uppercase;letter-spacing:.1em}
+.stage{display:grid;place-items:center;min-height:clamp(410px,33vw,515px);padding:22px 0}
+.enter{width:100%;animation:enter .4s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(9px)}}
+.switch{margin:auto auto 0;display:flex;width:min(100%,375px);border-radius:30px;background:#0b163b18;padding:5px}
+.switch button{color:inherit;flex:1;font-weight:600;font-size:14px;border-radius:30px;min-height:44px;cursor:pointer;transition:background .2s}
+.switch button:hover{background:#ffffff50}
+.scene .switch button[aria-pressed=true]{background:white;color:#152141;box-shadow:0 3px 12px #071d4414}
+.scene[data-type="ai-phone-agents"] .switch{background:#ffffff1c}
+.product{display:block;max-width:360px;margin:auto;text-decoration:none;color:inherit}
+.product img{width:100%;height:clamp(260px,24vw,360px);object-fit:contain;mix-blend-mode:multiply}
+.product span{background:#fff;border-radius:14px;padding:14px 20px;font-weight:600}
+.browser,.phone{margin:auto;background:#fff;color:#182442;box-shadow:0 28px 48px -18px #06265355}
+.browser{width:92%;border-radius:18px;padding:21px}
+.chrome{display:flex;gap:5px}
+.chrome i{background:#c8d1e6;border-radius:50%;width:8px;height:8px}
+.query{margin:22px 0;background:#f1f4fa;padding:13px;border-radius:35px;font-size:14px}
+.result{padding:8px 4px 22px;font-size:15px;min-height:180px}
+.result .line{color:#40547b}
+.scene .result strong{display:block;color:#1644c9;margin:16px 0 10px;font-size:clamp(22px,2vw,30px)}
+.bottom{border-top:1px solid #dae2f1;padding-top:16px;color:#486183}
+.phone{width:min(288px,96%);border:7px solid #16252b;border-radius:38px;text-align:center;font-size:14px;font-weight:600;padding:11px 16px 19px;min-height:355px}
+.notch{width:75px;height:19px;border-radius:20px;background:#16252b;margin:0 auto 17px}
+.avatar{display:grid;place-items:center;background:#0e755b;color:white;border-radius:50%;height:42px;width:42px;margin:0 auto 6px}
+.phone small{font-weight:400;color:#64748b}
+.sms,.caller,.reply{padding:14px 17px;border-radius:22px;font-size:15px;font-weight:450;text-align:left;line-height:1.45}
+.sms{margin:18px 0;background:#edf1f5;border-bottom-left-radius:4px}
+.sms span{display:block;color:#1543d4;margin-top:6px}
+.done{color:#0c765d;justify-content:center}
+.call{width:90%;margin:auto}
+.call time{margin-left:auto}
+.sound{display:flex;align-items:center;gap:1%;height:90px;margin:24px 0}
+.sound i{background:linear-gradient(#97e9ff,#bca8ff);flex:1;border-radius:20px;animation:wave 1.3s ease-in-out alternate 3}
+@keyframes wave{to{transform:scaleY(.38)}}
+.caller{background:#ffffff25;margin:0 0 14px auto;max-width:84%;width:fit-content;border-bottom-right-radius:4px}
+.reply{background:white;color:#101c46;max-width:90%;border-bottom-left-radius:4px}
+@media(max-width:650px){.scene{padding:18px 14px;border-radius:22px}.stage{min-height:398px}.call,.browser{width:100%}.browser{padding:15px}.switch button,.query{font-size:13px}.head{font-size:10px}.sound{height:60px}.caller,.reply{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.enter,.sound i{animation:none}}

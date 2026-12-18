@@ -1,4 +1,4 @@
-.track { height: 520svh; }
+.track { height: 450svh; }
 .stage {
   --size: min(54vw, 80svh);
   --radius: calc(var(--size) * 3.12);
@@ -9,13 +9,13 @@
   touch-action: pan-y pinch-zoom;
   color: white;
   background-image: radial-gradient(ellipse at center, #ffffff38, transparent 65%);
-  transition: background-color .9s;
+  transition: background-color .45s;
 }
 .title { position:absolute; top:22%; width:100%; text-align:center; transform:translateY(-50%); }
 .title span { font-size:12px; letter-spacing:.17em; text-transform:uppercase; }
 .title h2 { margin:8px auto 0; color:white; font-size:min(5.5vw,7svh); letter-spacing:-.055em; line-height:1; text-wrap:balance; }
 .wheel,.card { position:absolute; width:0; height:0; transform-origin:0 var(--radius); }
-.wheel { left:50%; top:56%; transition:transform .9s cubic-bezier(.65,0,.35,1); }
+.wheel { left:50%; top:56%; transform:var(--rest); will-change:transform; }
 .card img {
   position:absolute;
   width:var(--size);
@@ -24,7 +24,7 @@
   transform:translate(-50%,-50%);
   border-radius:1vw;
   box-shadow:0 24px 54px #0005;
-  animation:float 5s ease-in-out infinite alternate;
+
 }
 @keyframes float { to { translate:0 -5px; } }
 .arc { position:absolute; width:var(--size); left:50%; transform:translateX(-50%); top:calc(56% + var(--size) * .285); font-size:15px; letter-spacing:3px; pointer-events:none; }
@@ -51,3 +51,4 @@
   .stage,.wheel { transition:none; }
   .card img { animation:none; }
 }
+

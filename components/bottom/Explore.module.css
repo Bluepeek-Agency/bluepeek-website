@@ -13,13 +13,6 @@
 .actions a,.bar a{color:#1646b1;text-decoration:underline;text-underline-offset:5px}
 .actions .button{background:#164dc7;color:white;border-radius:40px;padding:15px 24px;text-decoration:none}
 .actions .button:hover{background:#102841}
-.visual{background:radial-gradient(circle at 92% 0,#2961b8,transparent 65%),#081f40;border-radius:28px;padding:clamp(24px,4vw,60px);color:white}
-.visual span{color:#badbff}
-.visual h2{font-size:clamp(28px,3vw,44px);margin:22px 0 36px}
-.visual div{background:white;border-radius:18px 18px 18px 4px;padding:20px;color:#142849;margin-right:7%;box-shadow:0 10px 28px #0002}
-.visual div:last-child{margin:16px 0 0 7%;background:#d7e8ff;border-radius:18px 18px 4px 18px}
-.visual p{margin:6px 0 0;font-size:16px;color:inherit}
-.visual img{width:100%;max-height:440px;object-fit:contain;transform:rotate(-8deg)}
 .split{grid-template-columns:38% 1fr;align-items:start;border-top:1px solid #c8d5e7;scroll-margin-top:90px}
 .split article{display:flex;gap:24px;padding:20px 0}
 .split article+article,.split details+details{border-top:1px solid #dce5f0}
@@ -35,3 +28,49 @@
 .tiles p{font-size:16px;margin-bottom:30px}
 .shop{padding-bottom:70px}
 @media(max-width:800px){.hero,.split{grid-template-columns:100%;gap:26px}.hero{padding-top:128px}.bar{align-items:start;flex-direction:column;padding:25px}.split article{gap:14px}.wrap{width:90%}.visual{padding:24px}.tiles a>svg{margin-bottom:22px}}
+
+.guide{--tone:#1342d4;background:#fbfaf8;color:#151d29}
+.guide[data-service="ai-phone-agents"]{--tone:#5940c7}
+.guide[data-service="google-reviews"]{--tone:#087059}
+.guide[data-service="google-review-cards"]{--tone:#234dab}
+.guide .wrap,.explore .wrap{width:min(1240px,90%)}
+.hero{gap:5%;grid-template-columns:1fr 1fr;padding:clamp(42px,6vw,95px) 0 clamp(68px,8vw,125px);font-size:14px}
+.hero h1{font-size:clamp(47px,5.4vw,81px);line-height:1.01;letter-spacing:-.062em;text-wrap:initial}
+.hero h1 em{display:block;color:var(--tone);font-style:normal}
+.hero>div:first-child>p{max-width:46ch;font-size:clamp(17px,1.45vw,20px);line-height:1.53;margin-bottom:30px}
+.guide .tag,.guide .split small{color:var(--tone)}
+.hero .button{background:var(--tone);color:#fff;font-size:16px;padding:17px 26px;transition:transform .25s}
+.hero .button:hover{transform:translateY(-3px)}
+.actions a:not(.button){color:var(--tone)}
+.sticky{position:sticky;top:124px}
+.sticky img{width:100%;border-radius:22px;max-height:305px;object-fit:cover}
+.shop .tiles img{width:calc(100% + 48px);max-width:none;height:270px;object-fit:cover;margin:-28px -24px 26px;border-radius:19px 19px 0 0}
+.split{gap:8%;scroll-margin-top:88px}
+.split article{position:relative;padding:30px 0;gap:24px}
+.split article small{flex:none;font-size:14px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--tone) 9%,white)}
+.split article h3{margin:6px 0 12px}
+.split details summary{display:flex;align-items:center;justify-content:space-between;gap:18px;line-height:1.3}
+.split summary::-webkit-details-marker{display:none}
+.split summary:after{content:'+';font:400 27px/1 Arial;color:var(--tone)}
+.split details[open] summary:after{content:'−'}
+.guide .bar{background:var(--tone);padding:clamp(30px,5vw,70px);color:#fff;gap:14px;margin-bottom:72px}
+.guide .bar h2{font-size:clamp(30px,4.2vw,60px);width:100%;margin:0 0 12px}
+.guide .bar p{width:100%;color:white;font-weight:400;margin:0 0 16px}
+.guide .bar a{color:white;border:1px solid #ffffff75;border-radius:28px;padding:12px 20px;text-decoration:none;font-size:15px}
+.guide .bar a:hover{background:#fff;color:var(--tone)}
+.explore .tiles a{border:none;min-height:290px;transition:transform .25s,box-shadow .25s}
+.explore .tiles a:hover{transform:translateY(-5px)}
+.explore .tiles a[href="/google-reviews"]{background:#d1f3e6;color:#093e31}
+.explore .tiles a[href="/ai-phone-agents"]{background:#17193e;color:white}
+.explore .tiles a[href="/seo-gold-coast"]{background:#1442cf;color:white}
+.explore .tiles a :is(svg,b,strong){color:inherit}
+.explore .tiles a p{color:inherit;opacity:.86}
+.explore{background:#f0f0ee}
+.explore h2{max-width:20ch}
+@media (max-width:920px){.hero{grid-template-columns:100%;gap:40px}.hero>section{width:100%;max-width:630px;margin:auto}.hero h1{font-size:clamp(44px,9vw,76px)}.sticky{position:static}.split{gap:24px}.hero>div:first-child>p{margin:20px 0}.split article{gap:16px}.split article small{width:34px;height:34px}.split article h3{margin-top:4px}.hero .actions{gap:16px}.hero .button{padding:14px 19px;font-size:15px}.explore .tiles a{min-height:235px}}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+ .split article,.shop .tiles a,.explore .tiles a{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 26%}
+ @keyframes arrive{from{opacity:.55;translate:0 16px}to{opacity:1;translate:0 0}}
+ }}
+@media(prefers-reduced-motion:reduce){.hero .button,.tiles a{transition:none!important;transform:none!important}}

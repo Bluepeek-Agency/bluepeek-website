@@ -17,25 +17,46 @@ const last = projects.length - 1
 export default function IndustryWheel({ gallery = false }) {
   const track = useRef(null)
   const stage = useRef(null)
+  const wheel = useRef(null)
   const start = useRef(null)
   const [index, setIndex] = useState(0)
   const [name, industry, colour, host] = projects[index]
 
   useEffect(() => {
-    const update = () => {
-      const box = track.current.getBoundingClientRect()
-      const range = box.height - stage.current.offsetHeight
-      if (range > 0) setIndex(Math.max(0, Math.min(last, Math.round(-box.top / range * last))))
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    let frame=0, visible=true, previous=-1
+    function update(){
+      frame=0
+      const box=track.current.getBoundingClientRect()
+      const range=box.height-stage.current.offsetHeight
+      if (motion.matches || range<=1) {
+        wheel.current.style.removeProperty('transform')
+        previous=-1
+        return
+      }
+      const raw=Math.max(0, Math.min(last, -box.top/range*last))
+      const whole=Math.floor(raw), t=raw-whole
+      const position=whole+t*t*(3-2*t)
+      const selected=Math.round(raw)
+      wheel.current.style.transform='rotate('+(-20*position)+'deg)'
+      if (previous!==selected) setIndex(previous=selected)
     }
-    const observer = new ResizeObserver(update)
-    observer.observe(document.body)
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
+    function queue(){ if(visible && !frame) frame=requestAnimationFrame(update) }
+    const observer=new IntersectionObserver(([entry])=>{ visible=entry.isIntersecting; queue() },{rootMargin:'300px'})
+    observer.observe(track.current)
+    const resize=new ResizeObserver(queue)
+    resize.observe(document.body)
+    window.addEventListener('scroll',queue,{passive:true})
+    window.addEventListener('resize',queue)
+    motion.addEventListener('change',queue)
     update()
-    return () => {
+    return ()=>{
       observer.disconnect()
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
+      resize.disconnect()
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll',queue)
+      window.removeEventListener('resize',queue)
+      motion.removeEventListener('change',queue)
     }
   }, [])
 
@@ -44,8 +65,8 @@ export default function IndustryWheel({ gallery = false }) {
     if (target === index) return
     const box = track.current.getBoundingClientRect()
     const range = box.height - stage.current.offsetHeight
-    setIndex(target)
-    if (range > 0) window.scrollTo({ top: window.scrollY + box.top + range * target / last, behavior: 'instant' })
+    if (range <= 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) return setIndex(target)
+    if (range > 0) window.scrollTo({ top: window.scrollY + box.top + range * target / last, behavior: 'smooth' })
   }
 
   return (
@@ -68,7 +89,7 @@ export default function IndustryWheel({ gallery = false }) {
           <span>{industry}</span>
           <h2 id="work-h">{name}</h2>
         </div>
-        <div className={styles.wheel} style={{ transform: 'rotate(' + (-20 * index) + 'deg)' }}>
+        <div ref={wheel} className={styles.wheel} style={{ '--rest': 'rotate(' + (-20 * index) + 'deg)' }}>
           {projects.map(([title, , , , slug], i) => (
             <div key={slug} aria-hidden={i !== index} className={styles.card} style={{ transform: 'rotate(' + (20 * i) + 'deg)' }}>
               <img src={'/bp-work-' + slug + '.webp'} loading={Math.abs(i-index) < 2 ? "eager" : "lazy"} alt={title + ' homepage'} draggable={false} width="1440" height="806" />
@@ -93,3 +114,4 @@ export default function IndustryWheel({ gallery = false }) {
     </div>
   )
 }
+

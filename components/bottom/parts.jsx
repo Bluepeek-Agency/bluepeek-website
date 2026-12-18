@@ -27,7 +27,7 @@ export function useProgress(ref, mode = 'flow') {
     const el = ref.current
     if (!el) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let raf = 0
+    let previous, active = true, raf = 0
     const update = () => {
       raf = 0
       const r = el.getBoundingClientRect()
@@ -39,13 +39,20 @@ export function useProgress(ref, mode = 'flow') {
       } else {
         p = clamp((vh - r.top) / (vh / 2 + r.height / 2))
       }
-      el.style.setProperty('--p', p.toFixed(4))
+      const value = p.toFixed(4)
+      if (previous !== value) el.style.setProperty('--p', previous = value)
     }
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
+    const onScroll = () => { if (active && !raf) raf = requestAnimationFrame(update) }
+    const watcher = new IntersectionObserver(([entry]) => {
+      active = entry.isIntersecting
+      if (!raf) raf = requestAnimationFrame(update)
+    }, { rootMargin: '240px' })
+    watcher.observe(el)
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
     return () => {
+      watcher.disconnect()
       cancelAnimationFrame(raf)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
@@ -121,3 +128,4 @@ export function Headline({ as: Tag = 'h2', lead, dim, className = '', id }) {
 export function Eyebrow({ children, className = '' }) {
   return <p className={`${s.eyebrow} ${className}`}>{children}</p>
 }
+
