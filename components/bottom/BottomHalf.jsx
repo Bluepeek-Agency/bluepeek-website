@@ -1,5 +1,6 @@
 'use client'
 import { useEffect } from 'react'
+import Explore from './Explore'
 import Intro from './Intro'
 import Websites from './Websites'
 import Ads from './Ads'
@@ -48,6 +49,7 @@ export default function BottomHalf({ results }) {
     <div className="bh">
       <Intro />
       <Websites results={results} />
+      <Explore />
       <Ads />
       <Systems />
       <GoldCoast />
@@ -55,3 +57,4 @@ export default function BottomHalf({ results }) {
     </div>
   )
 }
+
