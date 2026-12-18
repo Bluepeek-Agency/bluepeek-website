@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { SITE } from '../../lib/site'
 import { getGallerySites } from '../../lib/gallery'
+import Reel from './Reel'
 import GalleryGrid from '../../components/GalleryGrid'
 import SiteHeader from '../../components/site/SiteHeader'
 import SiteFooter from '../../components/site/SiteFooter'
@@ -42,6 +43,7 @@ export default async function GalleryPage() {
             </p>
           </div>
 
+          <Reel />
           <GalleryGrid sites={sites} />
 
           <div className="text-center mt-16">
@@ -57,3 +59,4 @@ export default async function GalleryPage() {
     </>
   )
 }
+
