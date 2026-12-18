@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { SITE } from '../../lib/site'
 import { getGallerySites } from '../../lib/gallery'
-import Reel from './Reel'
+import IndustryWheel from '../../components/bottom/IndustryWheel'
 import GalleryGrid from '../../components/GalleryGrid'
 import SiteHeader from '../../components/site/SiteHeader'
 import SiteFooter from '../../components/site/SiteFooter'
@@ -29,7 +29,9 @@ export default async function GalleryPage() {
   return (
     <>
       <SiteHeader />
-      <main className="relative pt-28 pb-24 px-6">
+      <main>
+        <IndustryWheel gallery />
+        <div id="all-sites" className="relative pt-28 pb-24 px-6">
         <div className="hero-glow" style={{ top: '-6%', left: '-4%', width: '520px', height: '520px', background: 'radial-gradient(circle, rgba(47,95,208,0.10) 0%, transparent 70%)' }} />
 
         <div className="relative max-w-6xl mx-auto">
@@ -43,7 +45,6 @@ export default async function GalleryPage() {
             </p>
           </div>
 
-          <Reel />
           <GalleryGrid sites={sites} />
 
           <div className="text-center mt-16">
@@ -52,6 +53,7 @@ export default async function GalleryPage() {
               Get a free quote <ArrowRight size={16} />
             </Link>
           </div>
+        </div>
         </div>
       </main>
       <SiteFooter />
