@@ -91,28 +91,15 @@ function quadMatrix(w, h, q) {
   return `matrix3d(${a / w},${d / w},0,${g / w},${b / h},${e / h},0,${k / h},0,0,1,0,${x0},${y0},0,1)`
 }
 
-/**
- * Runs inline while the HTML is still parsing, before React hydrates: shows
- * the branded intro (<html data-film-intro>, 2.5 s cap) and holds scrolling
- * (<html data-film-hold>, 8 s cap) on desktop while the film loads. Touch
- * visitors see the lightweight poster immediately and can scroll without a
- * blocking loading screen. DescentFilm takes over once it hydrates.
- */
+// Dismiss the intro on the first gesture without ever intercepting native scrolling.
 const HOLD_SCRIPT = `(function(){
-if(window.__filmHold||window.location.hash||window.matchMedia('(prefers-reduced-motion: reduce)').matches||window.matchMedia('(pointer: coarse)').matches)return;
-var c=navigator.connection;if(c&&c.saveData)return;
-var held=true,y=window.scrollY,d=document.documentElement,
-k={" ":1,PageDown:1,PageUp:1,ArrowDown:1,ArrowUp:1,End:1,Home:1},
-o={passive:false};
-function stop(e){if(held)e.preventDefault()}
-function key(e){var t=e.target;if(held&&k[e.key]&&!(t&&t.closest&&t.closest("input,textarea,select,[contenteditable]")))e.preventDefault()}
-function pin(){if(held&&Math.abs(window.scrollY-y)>1)window.scrollTo(0,y)}
-function endIntro(){d.removeAttribute("data-film-intro")}
-function release(){endIntro();if(!held)return;held=false;removeEventListener("wheel",stop,o);removeEventListener("touchmove",stop,o);removeEventListener("keydown",key);removeEventListener("scroll",pin);d.removeAttribute("data-film-hold")}
-addEventListener("wheel",stop,o);addEventListener("touchmove",stop,o);addEventListener("keydown",key);addEventListener("scroll",pin,{passive:true});
-d.setAttribute("data-film-hold","");d.setAttribute("data-film-intro","");
-setTimeout(endIntro,2500);setTimeout(release,("ontouchstart" in window||navigator.maxTouchPoints>0)?3000:8000);
-window.__filmHold={release:release,endIntro:endIntro,get held(){return held}};
+if(window.location.hash||scrollY>0||matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches||navigator.connection?.saveData)return;
+var d=document.documentElement, events=['scroll','wheel','pointerdown','keydown','touchstart'];
+function release(){d.removeAttribute("data-film-intro");events.forEach(function(e){removeEventListener(e,release)})}
+d.setAttribute("data-film-intro","");
+events.forEach(function(e){addEventListener(e,release,{passive:true})});
+setTimeout(release,900);
+window.__filmHold={release:release,endIntro:release,get held(){return d.hasAttribute('data-film-intro')}};
 })()`
 
 /** Film downloads, shared across mounts (Strict Mode would otherwise fetch twice). */
@@ -180,7 +167,7 @@ export default function DescentFilm() {
     let current = 0
     let dirty = true
     let scrollDirty = true
-    let wallSpent = false
+
     const halfFrame = 0.5 / film.fps
 
     // One seek at a time per video; the latest requested time wins.
@@ -291,7 +278,7 @@ export default function DescentFilm() {
       if (cancelled) return
       t.ready = true
       dirty = true
-      wallSpent = false
+
     }
     let pct = -1
     const load = async () => {
@@ -334,33 +321,13 @@ export default function DescentFilm() {
     const ro = new ResizeObserver(measure)
     ro.observe(stage)
 
-    /* -- Soft wall at the end of what has loaded (film part only) ----- */
-    const playableUntil = () => {
-      if (preview.ready) return 1
-      let end = -1
-      for (const g of segs) { if (!g.ready) break; end = g.start + g.frames - 1 }
-      return end < 0 ? 0 : film.timeMap[end] * FILM_END
-    }
+    // Buffering affects the image only. Never rewrite the visitor's scroll position.
     const root = document.documentElement
-    let walled = false
-    let wallSince = 0
     const readScroll = () => {
       const r = section.getBoundingClientRect()
       const span = r.height - window.innerHeight
       target = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0
-      const limit = playableUntil()
-      const pinned = r.top <= 0 && r.bottom >= window.innerHeight
       root.toggleAttribute('data-film-on', r.bottom > window.innerHeight * 0.4)
-      let wall = !reduce && !touch && !held() && !wallSpent && pinned && limit > 0 && limit < 1 && target > limit && target - limit < 0.2
-      const now = performance.now()
-      if (wall && !walled) wallSince = now
-      if (wall && now - wallSince > 1500) { wall = false; wallSpent = true }
-      if (wall) { target = limit; window.scrollTo(0, window.scrollY + r.top + span * limit) }
-      if (wall !== walled) {
-        walled = wall
-        if (wall) root.setAttribute('data-film-wall', '')
-        else root.removeAttribute('data-film-wall')
-      }
     }
 
     // Scroll events invalidate geometry; easing can continue without re-reading it.
@@ -379,7 +346,7 @@ export default function DescentFilm() {
     const tick = (now) => {
       const dt = Math.min(1000, now - last)
       last = now
-      if (scrollDirty || dirty || walled) {
+      if (scrollDirty || dirty) {
         scrollDirty = false
         readScroll()
       }
@@ -568,3 +535,4 @@ export default function DescentFilm() {
     </section>
   )
 }
+
