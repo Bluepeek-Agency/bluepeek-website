@@ -17,6 +17,7 @@ export default function sitemap() {
 
   add('/', 1.0)
   Object.values(SERVICE_PAGES).forEach(p => add(`/${p.slug}`, 0.9, p.updated))
+  add('/client-portal', 0.8)
   add('/services', 0.8)
   add('/industries', 0.7)
   Object.values(INDUSTRY_PAGES).forEach(p => add(industryPath(p.slug), 0.8, p.updated))

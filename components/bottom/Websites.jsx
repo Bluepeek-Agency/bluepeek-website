@@ -132,6 +132,7 @@ export default function Websites({ results }) {
             <div className={s.cta}>
               <a href="#contact" className={s.pill} onClick={(e) => { e.preventDefault(); openEnquire('New website or redesign') }}>Start my website <span aria-hidden="true">→</span></a>
               <span className={s.offer}>Website + advanced SEO · $199/month · $0 setup</span>
+              <a href="/client-portal" style={{color:'inherit',fontWeight:600,textDecoration:'underline',textUnderlineOffset:4}}>Explore the included BluePeek Portal app →</a>
             </div>
           </div>
           <figure className={s.pack} aria-label="Example Google search for mechanic near me, showing a map with three businesses and Your Business ranked first">
