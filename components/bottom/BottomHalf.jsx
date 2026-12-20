@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import Explore from './Explore'
 import Intro from './Intro'
 import Websites from './Websites'
+import Packages from '../Packages'
 import Ads from './Ads'
 import Systems from './Systems'
 import GoldCoast from './GoldCoast'
@@ -18,7 +19,7 @@ export default function BottomHalf({ results }) {
     // Child scroll scenes change height during hydration. Resolve a direct
     // section link after those layouts settle, rather than losing its target.
     const id = window.location.hash.slice(1)
-    if (!['intro', 'work', 'ads', 'systems', 'contact', 'quote-form'].includes(id)) return
+    if (!['intro', 'work', 'packages', 'ads', 'systems', 'contact', 'quote-form'].includes(id)) return
     let frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => {
         document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' })
@@ -34,7 +35,7 @@ export default function BottomHalf({ results }) {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
       const a = e.target.closest?.('a[href^="#"], a[href^="/#"]')
       const id = a?.getAttribute('href').split('#')[1]
-      if (!['intro', 'work', 'ads', 'systems'].includes(id)) return
+      if (!['intro', 'work', 'packages', 'ads', 'systems'].includes(id)) return
       const el = document.getElementById(id)
       if (!el) return
       e.preventDefault()
@@ -49,6 +50,7 @@ export default function BottomHalf({ results }) {
     <div className="bh">
       <Intro />
       <Websites results={results} />
+      <Packages />
       <Explore />
       <Ads />
       <Systems />

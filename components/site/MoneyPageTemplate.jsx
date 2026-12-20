@@ -9,6 +9,7 @@ import RichText from './RichText'
 import ContentBlocks from './ContentBlocks'
 import LeadForm from './LeadForm'
 import GrowthSystem from './GrowthSystem'
+import Packages from '../Packages'
 import { linkFor, stageOf } from '../../lib/growth'
 import { getPostBySlug, CLIENT_POSTS } from '../../lib/blog'
 import { HUBS, HUB_ORDER } from '../../lib/hubs'
@@ -66,6 +67,8 @@ export default function MoneyPageTemplate({ page, breadcrumb }) {
 
           {stage && <GrowthSystem current={stage} compact />}
         </div>
+
+        {page.packages && <Packages title={page.packagesTitle || 'Website packages'} />}
 
         <div className="bp-mp-wrap bp-mp-body">
           {page.sections.map((s, i) => (

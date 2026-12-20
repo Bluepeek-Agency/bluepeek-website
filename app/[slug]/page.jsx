@@ -53,7 +53,7 @@ export default async function Page({ params }) {
     return (
       <>
         <MoneyPageTemplate page={p} breadcrumb={breadcrumb} />
-        <JsonLd data={serviceSchema({ name: p.nav, description: p.metaDescription, path, serviceType: p.serviceType, area: p.area })} />
+        <JsonLd data={serviceSchema({ name: p.nav, description: p.metaDescription, path, serviceType: p.serviceType, area: p.area, packages: !!p.packages })} />
         {p.faqs?.length > 0 && <JsonLd data={faqSchema(p.faqs.map(f => ({ q: f.q, a: plainText(f.a) })))} />}
         <JsonLd data={breadcrumbSchema(breadcrumb.map(b => ({ name: b.name, path: b.href })))} />
       </>
