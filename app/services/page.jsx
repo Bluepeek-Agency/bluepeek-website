@@ -1,4 +1,5 @@
 import Explore from '../../components/bottom/Explore'
+import Packages from '../../components/Packages'
 import Link from 'next/link'
 import SiteHeader from '../../components/site/SiteHeader'
 import SiteFooter from '../../components/site/SiteFooter'
@@ -11,7 +12,7 @@ import { SITE } from '../../lib/site'
 
 export const metadata = {
   title: 'Digital Marketing Services for Local Businesses',
-  description: 'Google Ads, Meta Ads, websites, Google Reviews, Google Business Profile, SEO, social media and AI follow-up, working as one growth system for Australian businesses.',
+  description: 'Website packages from $149 a month, plus Google Ads, Meta Ads, Google Reviews, Google Business Profile, SEO, social media and AI follow-up, working as one growth system for Australian businesses.',
   alternates: { canonical: '/services' },
   openGraph: { url: `${SITE.url}/services`, title: 'Bluepeek services: one growth system', type: 'website' },
 }
@@ -28,7 +29,7 @@ export default function ServicesPage() {
           <header className="bp-mp-hero">
             <h1>Services for Australian businesses</h1>
             <p className="bp-mp-lead">Explore local search, review collection and call handling. See how each service works and what it costs.</p>
-          </header></div></div><Explore /><div className="bp-mp"><div className="bp-mp-wrap">
+          </header></div></div><Explore /><Packages title="Website packages" /><div className="bp-mp"><div className="bp-mp-wrap">
           <GrowthSystem title="The Bluepeek growth system" intro="Most businesses need two or three of these, not all five. We start where the biggest leak is." />
 
           <section className="bp-mp-section">
