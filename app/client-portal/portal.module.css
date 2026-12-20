@@ -45,3 +45,11 @@
 .plan h2{margin:14px 0}
 .plan a{background:white;color:#0a2045;flex-shrink:0}
 @media(max-width:840px){.page{padding-top:100px}.hero,.details,.plan{flex-direction:column;align-items:stretch;gap:30px}.stage{width:100%}.details{margin:50px 0;gap:10px}.plan a{align-self:flex-start}.page h1{font-size:clamp(42px,10vw,70px)}.actions{gap:16px;font-size:15px}.actions a:first-child{padding:14px 17px}.brand{gap:6px}.row{padding:12px 9px}}
+
+.gallery{margin:80px 0 0}
+.gallery h2{margin:14px 0}
+.shots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0}
+.shots img{width:100%;height:auto;display:block;border-radius:18px}
+.shots a{scroll-snap-align:start}
+.download{display:inline-block;background:#081830;color:white!important;border-radius:16px;padding:15px 24px;font-weight:650;text-decoration:none}
+@media(max-width:960px){.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}.shots a{flex:0 0 min(68vw,270px)}}

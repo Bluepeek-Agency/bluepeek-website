@@ -25,6 +25,18 @@ export default function ClientPortal(){
           </div>
           <Tour/>
         </section>
+        <section className={s.gallery} aria-labelledby="screens">
+          <p className={s.label}>Inside the app</p>
+          <h2 id="screens">From enquiry to follow-up</h2>
+          <p>Browse the iPhone screens below. All names and figures are examples.</p>
+          <div className={s.shots}>
+            {['Dashboard with website enquiries and search readiness','Website enquiries in the Leads inbox','Website changes and request progress','Search readiness checks for Google','Lead details with call and message options'].map((label,i)=>
+              <a key={label} href={'/portal-shots/'+(i+1)+'.webp'} aria-label={'Enlarge screenshot — '+label}>
+                <img src={'/portal-shots/'+(i+1)+'.webp'} loading="lazy" alt={label} width={660} height={1434}/>
+              </a>)}
+          </div>
+          <a className={s.download} href="https://apps.apple.com/au/app/bluepeek-portal/id6824723365">Download on the App Store ↗</a>
+        </section>
         <section className={s.details}>
           <h2>What can I do in the app?</h2>
           <div>
