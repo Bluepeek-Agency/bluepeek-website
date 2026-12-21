@@ -39,7 +39,10 @@ async function getLiveProfile() {
 }
 
 export const metadata = {
-  verification: { google: ["cHdpD0nUSxKaZRO8R36srahgiZm2AkvAraSEvueRkC0", "CwTuTcWWsYurouCWrDbDmlItyxjk6FAjW8SU3dTJjD0"] },
+  verification: {
+    google: ["cHdpD0nUSxKaZRO8R36srahgiZm2AkvAraSEvueRkC0", "CwTuTcWWsYurouCWrDbDmlItyxjk6FAjW8SU3dTJjD0"],
+    other: { 'facebook-domain-verification': '1012o51k4sb52kygogwxofw0tqa8xc' },
+  },
   metadataBase: new URL(SITE.url),
   title: {
     default: 'Web Design Gold Coast | Website + Advanced SEO $199/mo | Bluepeek',
