@@ -68,7 +68,7 @@ export default function QuoteForm({ compact = false, id = 'quote-form' }) {
         <CheckCircle size={40} className="mx-auto mb-4" style={{ color: 'var(--lapiz)' }} />
         <h3 className="text-2xl mb-3">You’re in, {form.name.split(' ')[0]}.</h3>
         <p className="text-base leading-relaxed" style={{ color: 'var(--text)' }}>
-          One of us, Jac or Zach, will call you on <strong style={{ color: 'var(--ink)' }}>{form.phone}</strong> within
+          Our team will call you on <strong style={{ color: 'var(--ink)' }}>{form.phone}</strong> within
           one business day. No hard sell, just a straight conversation about what your business needs.
         </p>
       </div>
@@ -86,7 +86,7 @@ export default function QuoteForm({ compact = false, id = 'quote-form' }) {
     <form onSubmit={submit} onFocus={() => trackFormStart('quote')} id={id} className={`card-light ${compact ? 'p-6' : 'p-7 md:p-8'}`} noValidate>
       <h3 className={`${compact ? 'text-xl' : 'text-2xl'} mb-1.5`}>Get a free quote</h3>
       <p className="text-sm mb-6" style={{ color: 'var(--text)' }}>
-        Takes 20 seconds. We’ll call you back, no obligation.
+        We’ll call about your quote. Booked calls may receive up to five SMS reminders. Reply STOP to opt out of texts.
       </p>
 
       <div className="space-y-3.5">

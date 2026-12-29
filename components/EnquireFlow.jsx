@@ -179,7 +179,7 @@ export default function EnquireFlow({ variant = 'panel', service, onService, onS
         {status === 'sending' ? 'Sending…' : 'Send enquiry'}
         <ArrowRight size={16} aria-hidden="true" />
       </button>
-      <p className="bp-enq-note">We only use this to call you back. See our <a href="/privacy">privacy policy</a>.</p>
+      <p className="bp-enq-note">We’ll contact you about your enquiry. If you book a call, we may send up to five SMS reminders. Reply STOP to opt out of texts. See our <a href="/privacy">privacy policy</a>.</p>
     </form>
   )
 }
