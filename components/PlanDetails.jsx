@@ -109,6 +109,9 @@ export default function PlanDetails({name,price,uk,onChoose}) {
         <div style={{background:'#0d2851',color:'white',padding:'20px 22px',position:'sticky',top:0,zIndex:1}}>
           <button type="button" aria-label="Close breakdown" onClick={()=>ref.current?.close()} style={{float:'right',border:0,borderRadius:30,width:36,height:36,background:'#ffffff25',color:'white',cursor:'pointer',fontSize:23}}>×</button>
           <div style={{fontSize:23,fontWeight:700}}>{name} · {price}<span style={{fontSize:14,fontWeight:450}}>/month</span></div>
+          {name==='Scale' && Number(price.replace(/[^0-9.]/g,''))===(uk?319:649) && (
+            <p style={{marginTop:8,fontSize:15,fontWeight:600}}>Save {uk?'£29':'A$49'} a month compared with buying Growth and the AI receptionist separately ({uk?'£348':'A$698'}/month).</p>
+          )}
           <div style={{color:'#cce1ff',fontSize:13,marginTop:4}}>No setup fee · First month due at signup · Cancel anytime</div>
         </div>
         <div style={{padding:'18px 20px'}}>

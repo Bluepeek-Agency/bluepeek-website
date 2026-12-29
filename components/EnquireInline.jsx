@@ -17,7 +17,7 @@ export default function EnquireInline() {
         {[
           ['Starter','A$199','Custom website, advanced SEO, hosting, maintenance, 24/7 support, portal access and five website revisions per month through the portal.'],
           ['Growth','A$499','Everything in Starter plus Google and Meta Ads management, Google review requests and automated lead follow-ups.'],
-          ['Scale','A$799','Everything in Growth plus an AI receptionist to answer calls and collect enquiries.'],
+          ['Scale','A$649','Everything in Growth plus an AI receptionist to answer calls and collect enquiries. Save A$49/month versus buying both separately.'],
         ].map(([plan,price,detail])=><div key={plan} style={{borderTop:'1px solid #8291a844',paddingBlock:12}}>
           <strong>{plan} · {price}/month</strong>
           <p style={{margin:'4px 0 8px'}}>{detail}</p>
