@@ -47,9 +47,9 @@ export default function GoldCoast() {
         </header>
 
         <div className={s.prose}>
-          <p>Bluepeek is a Gold Coast web design studio run by its two founders. Every website starts from a blank page for one business, is written around the searches your customers actually type, and is built to load fast on the phone they are holding.</p>
+          <p>Bluepeek is a Gold Coast web design studio run by its two founders. Our main industry is <a href="/industries/auto-trades">automotive web design</a>, from mobile detailers to specialist workshops. Every website starts from a blank page for one business, is written around the searches your customers actually type, and is built to load fast on the phone they are holding.</p>
           <p>Most Gold Coast web design projects go live in one to two weeks. For $199 a month with $0 setup, you get a custom website, advanced SEO, hosting, maintenance and the BluePeek Portal app. There is no lock-in and you own your domain, content and site.</p>
-          <p>A website only pays when people find it, so <a href="/seo-gold-coast">Gold Coast SEO</a> comes with every build: a page for each service, suburb-level copy, Google Business Profile setup, review requests, and call and form tracking that shows what each page brings in.</p>
+          <p>A website only pays when people find it, so <a href="/seo-gold-coast">Gold Coast SEO</a> comes with every build: a page for each service, suburb-level copy, Google Business Profile setup and call and form tracking that shows what each page brings in.</p>
         </div>
 
         <div className={s.local}>
@@ -69,7 +69,7 @@ export default function GoldCoast() {
             ))}
           </div>
           <p className={s.more}>
-            Pricing, process and ranking results are on the <a href="/website-design-gold-coast">Gold Coast website design guide</a>, and trade-specific builds sit under <a href="/industries/mechanics">mechanics</a>, <a href="/industries/car-detailers">car detailers</a>, <a href="/industries/tradies">tradies</a> and <a href="/industries/tilers">tilers</a>.
+            Pricing, process and ranking results are on the <a href="/website-design-gold-coast">Gold Coast website design guide</a>, and trade-specific builds sit under <a href="/websites-for-mechanics">mechanics</a>, <a href="/car-detailing-websites">car detailers</a>, <a href="/industries/tradies">tradies</a> and <a href="/industries/tilers">tilers</a>.
           </p>
         </div>
 

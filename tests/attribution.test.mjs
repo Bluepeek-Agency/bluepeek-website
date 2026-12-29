@@ -33,3 +33,27 @@ test('a new tagged campaign replaces the previous campaign within a visit',()=>{
  const b=browser('/seo-gold-coast','?gclid=first');b.get();b.context.window.location.pathname='/website-design-gold-coast';b.context.window.location.search='?gclid=second';
  assert.equal(b.get().landing_page,'/website-design-gold-coast');assert.equal(b.get().gclid,'second');
 });
+
+test('AI referral labels survive navigation and preserve the original campaign', () => {
+  const entry = '/car-detailing-websites'
+  const b = browser(entry, '?utm_source=chatgpt.com', '')
+  assert.equal(b.get().utm_source, 'chatgpt.com')
+  b.context.window.location.pathname = '/free-quote'
+  b.context.window.location.search = ''
+  assert.equal(b.analytics().session_source, 'ai_chatgpt')
+  assert.equal(b.get().landing_page, entry)
+  assert.equal(b.get().conversion_page, '/free-quote')
+})
+
+test('recognises known AI sources without relabelling ordinary search or paid clicks', () => {
+  for (const [host, source] of Object.entries({
+    'www.perplexity.ai': 'ai_perplexity', 'chatgpt.com': 'ai_chatgpt',
+    'chat.openai.com': 'ai_chatgpt', 'gemini.google.com': 'ai_gemini',
+    'copilot.microsoft.com': 'ai_copilot', 'claude.ai': 'ai_claude',
+    'chatgpt.com.example.com': 'referral', 'fakeperplexity.ai': 'referral',
+    'www.google.com.au': 'organic_search',
+  })) {
+    assert.equal(browser('/', '', 'https://' + host + '/').analytics().session_source, source)
+  }
+  assert.equal(browser('/', '?gclid=test', 'https://chatgpt.com').get().session_source, 'google_ads')
+})

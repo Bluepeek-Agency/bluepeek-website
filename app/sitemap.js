@@ -1,6 +1,6 @@
 import { SITE, SERVICES, INDUSTRIES, CASE_STUDIES, u } from '../lib/site'
 import { BLOG_POSTS } from '../lib/blog'
-import { SERVICE_PAGES, INDUSTRY_PAGES } from '../lib/pages'
+import { SERVICE_PAGES, INDUSTRY_PAGES, TRADE_WEBSITES } from '../lib/pages'
 import { industryPath } from '../lib/growth'
 
 // Every indexable page, once. Money pages and posts report their real update
@@ -28,6 +28,7 @@ export default function sitemap() {
   add('/blog', 0.7)
   add('/faq', 0.6)
   SERVICES.forEach(s => add(u.service(s.slug), 0.7))
+  Object.values(TRADE_WEBSITES).forEach(p => add(u.industry(p.slug), 0.9, p.updated))
   INDUSTRIES.forEach(i => add(u.industry(i.slug), 0.6))
   CASE_STUDIES.forEach(c => add(u.work(c.slug), 0.6))
   BLOG_POSTS.forEach(p => add(`/blog/${p.slug}`, 0.6, p.updated || p.date))

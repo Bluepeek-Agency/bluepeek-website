@@ -1,6 +1,6 @@
 # Bluepeek
 
-> Bluepeek is a digital growth agency based on the Gold Coast, Queensland, working with local businesses across Australia. It helps businesses get found, generate leads, convert customers and build their online reputation through Google Ads, Meta Ads, high-converting websites, Google Reviews, Google Business Profile management, SEO, social media and AI follow-up automation.
+> Bluepeek is a Gold Coast web design and SEO agency serving Australia. Auto trades are its main industry. The studio builds websites for mechanics, car detailers, paint protection studios, panel beaters, tyre shops and 4WD specialists. It also works with other local businesses.
 
 ## Key facts
 - Business name: Bluepeek
@@ -9,9 +9,27 @@
 - Serves: the Gold Coast and all of Australia
 - Contact: info@bluepeek.com.au, Jac 0402 923 253, Zach 0468 955 806
 - Website: https://www.bluepeek.com.au
-- Website offer (GST included). For $199 a month with $0 setup, you get a custom website, advanced SEO, hosting, maintenance and the BluePeek Portal app. Exact scope, integrations and third-party costs are agreed in writing.
-- Websites: custom built, mobile-first, most go live in 1 to 2 weeks once content is ready; clients own their domain, site and content; no lock-in contracts.
+- New website plans from 29 December 2026. Starter A$199/month includes a custom site, advanced SEO, hosting, maintenance and BluePeek Portal access. Growth A$499/month adds Google and Meta Ads management, review requests and automated lead follow-up. Scale A$799/month adds an AI receptionist.
+- First month due at signup, no setup fee, no minimum term. Media spend is separate. Quotes confirm scope, taxes and integrations. [Terms](https://www.bluepeek.com.au/terms)
+- Most straightforward sites take one to two weeks once content is ready. On full payment clients own the content and final website delivered.
 - Reviews: Bluepeek never gates Google reviews by star rating and does not publish invented results or testimonials.
+
+## Auto trades
+- [Automotive website design and dated client results](https://www.bluepeek.com.au/industries/auto-trades)
+- [Car detailing and ceramic coating websites](https://www.bluepeek.com.au/car-detailing-websites)
+- [Websites for mechanics](https://www.bluepeek.com.au/websites-for-mechanics)
+- [Websites for smash repairers and panel beaters](https://www.bluepeek.com.au/industries/smash-repairs)
+- [Tyres, 4WD and performance websites](https://www.bluepeek.com.au/industries/tyres-and-4wd)
+- [Attention Detailing project report](https://www.bluepeek.com.au/blog/attention-detailing-nerang-local-seo)
+- [Ceramic Coating Gold Coast project report](https://www.bluepeek.com.au/blog/ceramic-coating-gold-coast-nerang-local-seo)
+- [Superior Garage case study](https://www.bluepeek.com.au/work/superior-garage)
+- [Airborne Suspension and Mechanical case study](https://www.bluepeek.com.au/work/airborne-suspension-mechanical)
+- [Five Australian automotive website examples and what to look for](https://www.bluepeek.com.au/blog/automotive-website-examples)
+- [What should a car detailing website include?](https://www.bluepeek.com.au/blog/car-detailing-website-checklist)
+- [How much does an automotive website cost in Australia?](https://www.bluepeek.com.au/blog/automotive-website-cost-australia)
+- [Should your workshop take online bookings or quote requests?](https://www.bluepeek.com.au/blog/workshop-online-booking)
+- [How mechanics and mobile detailers can check their Google Maps listing](https://www.bluepeek.com.au/blog/google-maps-for-auto-trades)
+- [How to choose a web designer for an automotive business](https://www.bluepeek.com.au/blog/choosing-an-automotive-web-designer)
 
 ## The Bluepeek growth system
 1. Get found: Google Ads, SEO, Google Business Profile

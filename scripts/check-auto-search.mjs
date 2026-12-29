@@ -1,0 +1,65 @@
+// Run after npm run build. Inspects public output without a browser or API keys.
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { PLANS, starterPrice } from '../lib/plans.js'
+
+const base = 'https://www.bluepeek.com.au'
+const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8')
+const output = file => read('.next/server/app/' + file)
+const page = path => output((path.slice(1) || 'index') + '.html')
+const main = path => page(path).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || ''
+const links = html => [...html.matchAll(/<a\b[^>]*?href="(\/[^"]*)"/g)].map(m => m[1])
+const sitemap = [...output('sitemap.xml.body').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1])
+assert.equal(new Set(sitemap).size, sitemap.length, 'Duplicate sitemap URL')
+const index = read('public/llms.txt')
+const hub = '/industries/auto-trades'
+const trades = ['/car-detailing-websites', '/websites-for-mechanics', '/industries/smash-repairs', '/industries/tyres-and-4wd']
+const articles = ['automotive-website-examples','automotive-website-cost-australia','car-detailing-website-checklist','workshop-online-booking','google-maps-for-auto-trades','choosing-an-automotive-web-designer'].map(s => '/blog/' + s)
+const paths = [hub, ...trades, ...articles]
+const stories = links(main(hub).split('id="local-clients"')[1].split('</section>')[0]).filter(p => p.startsWith('/blog/'))
+assert.equal(new Set(stories).size, 32)
+for (const story of stories) {
+  const back = links(main(story))
+  assert.ok(back.includes(hub) && trades.some(t => back.includes(t)), 'Missing project links on ' + story)
+}
+for (const path of paths) {
+  const html = page(path)
+  const body = main(path)
+  const url = base + path
+  assert.ok(sitemap.includes(url) && index.includes(url), 'Missing from sitemap or llms.txt ' + path)
+  assert.ok(html.includes('rel="canonical" href="' + url + '"'), 'Canonical ' + path)
+  assert.doesNotMatch(html, /name="robots" content="[^"]*noindex/i)
+  assert.equal((body.match(/<h1\b/g) || []).length, 1, path)
+  const schema = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m => JSON.parse(m[1]))
+  const node = type => schema.find(s => s['@type'] === type)
+  assert.ok(node('BreadcrumbList') && node('ProfessionalService'), path)
+  if (articles.includes(path)) {
+    assert.equal(node('Article')?.url, url)
+    assert.ok(links(main('/blog')).includes(path))
+    assert.ok(links(body).includes(hub), 'Missing contextual link to auto trades ' + path)
+  } else {
+    assert.equal(node('Service')?.url, url)
+    assert.ok(body.includes('id="audit"') && body.includes('<form'))
+    for (const plan of PLANS) assert.ok(body.includes('A$' + plan.monthly), path)
+    for (const q of node('FAQPage').mainEntity) assert.ok(body.includes(q.name), path + ' ' + q.name)
+    for (const article of articles) {
+      if (article.includes('checklist') && path !== trades[0]) continue
+      assert.ok(links(body).includes(article), path + ' missing ' + article)
+    }
+  }
+  for (const href of new Set(links(body))) {
+    const [destination, anchor] = href.split('#')
+    const target = page(destination)
+    if (anchor) assert.ok(target.includes('id="' + anchor + '"'), path + ' broken link ' + href)
+  }
+}
+for (const path of [hub, ...trades.slice(0, 2)]) assert.ok(links(main('/')).includes(path))
+for (const bot of ['OAI-SearchBot', 'PerplexityBot', 'ChatGPT-User']) {
+  assert.ok(output('robots.txt.body').includes('User-Agent: ' + bot + '\nAllow: /'))
+}
+for (const url of sitemap.filter(url => url.startsWith(base + '/blog/'))) {
+  const text = main(url.slice(base.length)).replace(/<[^>]+>/g, '')
+  assert.doesNotMatch(text, /first month (is )?free|free first month|\$5,215|\$1,639|\$149 (a|per) month|\$149\/mo/i, url)
+}
+assert.ok(index.includes(starterPrice))
+console.log('Checked ' + paths.length + ' commercial pages and guides, ' + stories.length + ' client reports and ' + sitemap.length + ' sitemap URLs.')

@@ -2,7 +2,7 @@ import ServiceGuide, { guides } from '../../components/bottom/ServiceGuide'
 import { notFound } from 'next/navigation'
 import { SERVICES, INDUSTRIES, CASE_STUDIES, u } from '../../lib/site'
 import { SERVICE_CONTENT, industryContent, relatedLinks } from '../../lib/content'
-import { SERVICE_PAGES } from '../../lib/pages'
+import { SERVICE_PAGES, TRADE_WEBSITES } from '../../lib/pages'
 import { serviceSchema, faqSchema, breadcrumbSchema } from '../../lib/schema'
 import LandingTemplate from '../../components/site/LandingTemplate'
 import MoneyPageTemplate from '../../components/site/MoneyPageTemplate'
@@ -13,6 +13,7 @@ import { metadataFor } from '../../lib/meta'
 // Resolve a slug to a money page, a legacy service page or a website-industry page.
 function resolve(slug) {
   if (SERVICE_PAGES[slug]) return { kind: 'money', page: SERVICE_PAGES[slug] }
+  if (TRADE_WEBSITES[slug]) return { kind: 'money', page: TRADE_WEBSITES[slug] }
   const svc = SERVICES.find(s => s.slug === slug)
   if (svc && SERVICE_CONTENT[slug]) {
     return { kind: 'service', meta: svc, content: SERVICE_CONTENT[slug], breadcrumbParent: { name: 'Services', href: '/services' } }
@@ -49,7 +50,8 @@ export default async function Page({ params }) {
   if (Object.hasOwn(guides, slug)) return <ServiceGuide slug={slug} />
   if (r.kind === 'money') {
     const p = r.page
-    const breadcrumb = [{ name: 'Home', href: '/' }, { name: 'Services', href: '/services' }, { name: p.nav, href: path }]
+    const parent = p.kind === 'industry' ? { name: 'Industries', href: '/industries' } : { name: 'Services', href: '/services' }
+    const breadcrumb = [{ name: 'Home', href: '/' }, parent, { name: p.nav, href: path }]
     return (
       <>
         <MoneyPageTemplate page={p} breadcrumb={breadcrumb} />

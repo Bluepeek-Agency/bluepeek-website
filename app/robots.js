@@ -1,16 +1,15 @@
 import { SITE } from '../lib/site'
 
-// Explicitly welcome search AND answer-engine crawlers so Bluepeek can be
-// indexed, cited and summarised by ChatGPT, Perplexity, Google AI, Claude, etc.
+// Public crawling is allowed. Access alone does not guarantee a citation.
 const AI_BOTS = [
-  'GPTBot',            // OpenAI training/index
+  'GPTBot',            // OpenAI training
   'OAI-SearchBot',     // ChatGPT search
   'ChatGPT-User',      // ChatGPT live browsing
   'PerplexityBot',     // Perplexity index
   'Perplexity-User',   // Perplexity live fetch
   'ClaudeBot',         // Anthropic
   'Claude-Web',
-  'Google-Extended',   // Google Gemini / AI Overviews
+  'Google-Extended',   // Separate from Google Search crawling
   'Applebot-Extended', // Apple Intelligence
   'CCBot',             // Common Crawl (feeds many models)
   'Bytespider',

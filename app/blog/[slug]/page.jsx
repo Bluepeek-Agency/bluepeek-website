@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ChevronRight, ArrowRight } from 'lucide-react'
 import { SITE } from '../../../lib/site'
-import { BLOG_POSTS, getPostBySlug, clientPostsIn } from '../../../lib/blog'
+import { BLOG_POSTS, CLIENT_POSTS, getPostBySlug, clientPostsIn } from '../../../lib/blog'
 import { HUBS, CLIENT_SHOTS } from '../../../lib/hubs'
 import Image from 'next/image'
 import { articleSchema, faqSchema, breadcrumbSchema } from '../../../lib/schema'
@@ -12,7 +12,21 @@ import EnquireWidget from '../../../components/EnquireWidget'
 import JsonLd from '../../../components/seo/JsonLd'
 import ContentBlocks from '../../../components/site/ContentBlocks'
 import RichText, { plainText } from '../../../components/site/RichText'
+import { INDUSTRY_PAGES, TRADE_WEBSITES } from '../../../lib/pages'
 import { linkFor } from '../../../lib/growth'
+
+function ProjectPreview({ id }) {
+  const report = CLIENT_POSTS.find(p => p.client.id === id)
+  const src = CLIENT_SHOTS[id]
+  if (!report || !src) return null
+  return (
+    <Link href={`/blog/${report.slug}`} className="block mb-5">
+      <Image src={src} width={960} height={600} sizes="(max-width: 816px) 94vw, 768px"
+        className="w-full h-auto rounded-lg border border-black/10"
+        alt={`Read the project report for ${report.client.name} — website by Bluepeek`} />
+    </Link>
+  )
+}
 
 const withBrand = (t) => (t.length + 11 <= 65 ? `${t} | Bluepeek` : t)
 
@@ -49,6 +63,10 @@ export default async function BlogArticlePage({ params }) {
   const path = `/blog/${slug}`
   const service = post.primaryService && linkFor(post.primaryService)
   const client = post.client
+  const autoProject = client && INDUSTRY_PAGES['auto-trades'].clientIds.includes(client.id)
+  const tradeLinks = autoProject ? [
+    ...Object.values(TRADE_WEBSITES), INDUSTRY_PAGES['smash-repairs'], INDUSTRY_PAGES['tyres-and-4wd'], INDUSTRY_PAGES['auto-trades'],
+  ].filter(p => p.clientIds.includes(client.id)).map(p => linkFor(p.slug)) : []
   const hub = post.hub && HUBS[post.hub]
   const shot = client && CLIENT_SHOTS[client.id]
   const more = client ? clientPostsIn(post.hub, post.slug).slice(0, 6) : []
@@ -106,6 +124,7 @@ export default async function BlogArticlePage({ params }) {
                 <p className="mb-3">{client.trade}{client.suburb ? ` · ${client.suburb}, ${client.state}` : ''}</p>
                 <p className="flex flex-wrap gap-x-5 gap-y-1">
                   {client.url && <a className="bp-inline-link" href={client.url} target="_blank" rel="noopener noreferrer">{client.url.replace(/^https?:\/\/(www\.)?/, '')} ↗</a>}
+                  {tradeLinks.map(link => <Link key={link.href} className="bp-inline-link" href={link.href}>{link.label}</Link>)}
                   {client.work && <Link className="bp-inline-link" href={`/work/${client.work}`}>Read the case study</Link>}
                   {hub && <Link className="bp-inline-link" href={hub.path}>Web design in {hub.label === 'Australia-wide' ? 'Australia' : hub.label}</Link>}
                 </p>
@@ -117,6 +136,7 @@ export default async function BlogArticlePage({ params }) {
             {post.sections.map((s, i) => (
               <section key={i}>
                 <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-4" style={{ color: 'var(--ink)' }}>{s.h2}</h2>
+                {s.exampleId && <ProjectPreview id={s.exampleId} />}
                 <ContentBlocks block={s} />
                 {s.subsections?.map((sub, j) => (
                   <div key={j} className="mt-6">
@@ -184,7 +204,7 @@ export default async function BlogArticlePage({ params }) {
 
           {client && (
             <p className="mt-12 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
-              Written by Bluepeek, a <Link className="bp-inline-link" href="/website-design-gold-coast">web design</Link> and <Link className="bp-inline-link" href="/seo-gold-coast">SEO</Link> studio on the Gold Coast run by Jac Thomas-Rees and Zach Colville. Search results were checked on Google on 14 October 2026; positions change daily and vary by where you search from.
+              Written by Bluepeek, a <Link className="bp-inline-link" href="/website-design-gold-coast">web design</Link> and <Link className="bp-inline-link" href="/seo-gold-coast">SEO</Link> studio on the Gold Coast run by Jac Thomas-Rees and Zach Colville. Search positions reflect the dates in each report and vary by location.
             </p>
           )}
 

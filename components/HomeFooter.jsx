@@ -1,12 +1,12 @@
 import Logo from './Logo'
 import { SITE, SERVICES, INDUSTRIES, u } from '../lib/site'
-import { STAGES, PAGES, INDUSTRY_HUBS, industryPath } from '../lib/growth'
+import { STAGES, PAGES, INDUSTRY_HUBS, linkFor } from '../lib/growth'
 
 const inStages = new Set(STAGES.flatMap(s => s.pages))
 
 export default function HomeFooter() {
   return (<footer className="bp-footer"><div className="bp-wrap">
-    <div className="bp-footer-top"><a href="/" aria-label="Bluepeek home" className="bp-logo"><Logo size={34} /></a><p><a href="/">Web design Gold Coast</a> and <a href="/seo-gold-coast">SEO Gold Coast</a> from a <a href="/marketing-agency-gold-coast">Gold Coast marketing agency</a>.<br />Working Australia-wide.</p><nav aria-label="Footer navigation">{[['Services', '/services'], ['Industries', '/industries'], ['Work', '/work'], ['Gallery', '/gallery'], ['About', '/about'], ['Blog', '/blog'], ['Compare', '/blog/website-provider-alternatives-australia'], ['Client Portal', '/client-portal'], ['FAQ', '/faq']].map(([label, href]) => <a href={href} key={href}>{label}</a>)}</nav></div>
+    <div className="bp-footer-top"><a href="/" aria-label="Bluepeek home" className="bp-logo"><Logo size={34} /></a><p><a href="/">Web design Gold Coast</a> and <a href="/seo-gold-coast">SEO Gold Coast</a> from a <a href="/marketing-agency-gold-coast">Gold Coast marketing agency</a>.<br />We specialise in <a href="/industries/auto-trades">websites for auto trades</a> across Australia.</p><nav aria-label="Footer navigation">{[['Services', '/services'], ['Industries', '/industries'], ['Work', '/work'], ['Gallery', '/gallery'], ['About', '/about'], ['Blog', '/blog'], ['Compare', '/blog/website-provider-alternatives-australia'], ['Client Portal', '/client-portal'], ['FAQ', '/faq']].map(([label, href]) => <a href={href} key={href}>{label}</a>)}</nav></div>
     <nav className="bp-footer-stages" aria-label="Services by stage">
       {STAGES.map(s => (
         <div key={s.id}><p>{s.name}</p>{s.pages.map(slug => <a key={slug} href={PAGES[slug].path}>{PAGES[slug].label}</a>)}</div>
@@ -16,7 +16,7 @@ export default function HomeFooter() {
     <details className="bp-footer-directory"><summary>All services & industries</summary><nav aria-label="Services and industries">
       {Object.entries(PAGES).filter(([slug]) => !inStages.has(slug)).map(([slug, p]) => <a key={slug} href={p.path}>{p.label}</a>)}
       {SERVICES.filter(s => !PAGES[s.slug]).map(s => <a key={s.slug} href={u.service(s.slug)}>{s.title}</a>)}
-      {INDUSTRY_HUBS.map(h => <a key={h.slug} href={industryPath(h.slug)}>Marketing for {h.label.toLowerCase()}</a>)}
+      {INDUSTRY_HUBS.map(h => <a key={h.slug} href={linkFor(h.slug).href}>{linkFor(h.slug).label}</a>)}
       {INDUSTRIES.map(i => <a key={i.slug} href={u.industry(i.slug)}>{i.title}</a>)}
     </nav></details>
     <div className="bp-footer-bottom"><p>© {new Date().getFullYear()} Bluepeek. All rights reserved.</p><div><a href="/terms">Terms of Service</a><a href="/privacy">Privacy</a><a href="https://bluepeek.com.au">Powered by Bluepeek</a></div></div>
