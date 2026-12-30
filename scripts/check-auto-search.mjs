@@ -17,7 +17,11 @@ const trades = ['/car-detailing-websites', '/websites-for-mechanics', '/industri
 const articles = ['automotive-website-enquiries', 'automotive-website-examples','automotive-website-cost-australia','car-detailing-website-checklist','workshop-online-booking','google-maps-for-auto-trades','choosing-an-automotive-web-designer'].map(s => '/blog/' + s)
 const paths = [hub, ...trades, ...articles]
 const stories = links(main(hub).split('id="local-clients"')[1].split('</section>')[0]).filter(p => p.startsWith('/blog/'))
-assert.equal(new Set(stories).size, 32)
+assert.equal(new Set(stories).size, 31)
+assert.ok(!stories.some(p => p.includes('coastal-2pac')))
+assert.ok(main(hub).includes('31 automotive'))
+assert.ok(main('/about').includes('31 automotive'))
+assert.ok(main('/blog/automotive-website-enquiries').includes('Of the 31 websites'))
 for (const story of stories) {
   const back = links(main(story))
   assert.ok(back.includes(hub) && trades.some(t => back.includes(t)), 'Missing project links on ' + story)
@@ -33,6 +37,9 @@ for (const path of paths) {
   const schema = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m => JSON.parse(m[1]))
   const node = type => schema.find(s => s['@type'] === type)
   assert.ok(node('BreadcrumbList') && node('ProfessionalService'), path)
+  for (const url of ['https://clutch.co/profile/bluepeek', 'https://themanifest.com/company/bluepeek']) {
+    assert.ok(node('ProfessionalService').sameAs.includes(url), path + ' missing ' + url)
+  }
   if (articles.includes(path)) {
     assert.equal(node('Article')?.url, url)
     assert.ok(links(main('/blog')).includes(path))

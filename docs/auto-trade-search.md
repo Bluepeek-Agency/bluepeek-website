@@ -16,7 +16,7 @@ On 29 December 2026, before publishing, I ran each unbranded query once through 
 
 Repeat the same queries after indexing, using a fresh conversation for each assistant and a consistent Australian location. Record date, engine, exact prompt, brands actually recommended, cited URLs and any incorrect claims. Count a name in a list of sources separately from an explicit recommendation. Save answers for comparison. Check whether an assistant quotes the [current terms](https://www.bluepeek.com.au/terms).
 
-Compare equal 28-day periods in Search Console for the five trade pages and six guides. Track clicks, impressions and queries. Check the canonical URL and last crawl for /car-detailing-websites and the six new articles. The sitemap is at /sitemap.xml.
+Compare equal 28-day periods in Search Console for the five trade pages and seven guides. Track clicks, impressions and queries. Check the canonical URL and last crawl for /car-detailing-websites and the seven new articles. The sitemap is at /sitemap.xml.
 
 For attributed enquiries and click events, group session_source by landing_page. The existing analytics and form flows carry ai_chatgpt, ai_perplexity, ai_gemini, ai_claude or ai_copilot for recognised domains. Original campaign tags remain in the enquiry. Sessions lacking a referrer or identifying tag cannot reliably be attributed. Ordinary Google and Bing referrals stay under organic_search. Reconcile forms with booked work separately.
 

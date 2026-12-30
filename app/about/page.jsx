@@ -9,7 +9,7 @@ import JsonLd from '../../components/seo/JsonLd'
 
 export const metadata = {
   title: 'About Bluepeek - Gold Coast Web Design & AI Studio',
-  description: 'Meet the founders of Bluepeek, a Gold Coast web design and SEO studio specialising in Australian auto trades. Explore 32 automotive website projects.',
+  description: 'Meet the founders of Bluepeek, a Gold Coast web design and SEO studio specialising in Australian auto trades. Explore 31 automotive website projects.',
   alternates: { canonical: '/about' },
   openGraph: {
     title: 'About Bluepeek - Gold Coast Web Design & AI Studio',
@@ -47,7 +47,7 @@ export default function AboutPage() {
                 Bluepeek is a Gold Coast-based web design and AI automation studio. We are a small, hands-on team - Jac Thomas-Rees and Zach Colville - working directly with local business owners right across Australia, rather than handing clients off between account managers.
               </p>
               <p className="text-base leading-relaxed" style={{ color: 'var(--text)' }}>
-                We started in Perth building sites for local businesses. Our <Link className="bp-inline-link" href="/industries/auto-trades">32 automotive projects</Link> include <Link className="bp-inline-link" href="/websites-for-mechanics">mechanic workshops</Link>, <Link className="bp-inline-link" href="/car-detailing-websites">detailers and coating studios</Link>, panel beaters and 4WD specialists. See <Link className="bp-inline-link" href="/blog/automotive-website-examples">five website examples</Link> with screenshots, dates and enquiry counts.
+                We started in Perth building sites for local businesses. Our <Link className="bp-inline-link" href="/industries/auto-trades">31 automotive projects</Link> include <Link className="bp-inline-link" href="/websites-for-mechanics">mechanic workshops</Link>, <Link className="bp-inline-link" href="/car-detailing-websites">detailers and coating studios</Link>, panel beaters and 4WD specialists. See <Link className="bp-inline-link" href="/blog/automotive-website-examples">five website examples</Link> with screenshots, dates and enquiry counts.
               </p>
             </section>
 
