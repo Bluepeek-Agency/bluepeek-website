@@ -14,9 +14,9 @@ export default function sitemap() {
     entries.push({ url: `${SITE.url}${path}`, ...(lastModified && { lastModified: new Date(lastModified) }), changeFrequency: 'monthly', priority })
   }
 
-  add('/', 1.0, '2026-12-29')
+  add('/', 1.0, '2026-12-30')
   Object.values(SERVICE_PAGES).forEach(p => add(`/${p.slug}`, 0.9, p.updated))
-  add('/client-portal', 0.8)
+  add('/client-portal', 0.8, '2026-12-30')
   add('/services', 0.8)
   add('/industries', 0.7)
   Object.values(INDUSTRY_PAGES).forEach(p => add(industryPath(p.slug), 0.8, p.updated))

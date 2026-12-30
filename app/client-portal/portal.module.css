@@ -1,7 +1,7 @@
 .page{background:#f8faff;color:#091c40;font:16px/1.55 var(--font-body,Arial),sans-serif;padding:120px 0 70px}
 .wrap{width:min(91%,1200px);margin:auto}
 .page :is(h1,h2,p){margin:0;color:inherit}
-.hero,.details,.plan,.actions,.brand,.row div,.tabs{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.hero,.details,.plan,.actions,.brand,.tabs{display:flex;justify-content:space-between;align-items:center;gap:24px}
 .hero>div:first-child{flex:1}
 .page .label{font-size:13px;font-weight:750;text-transform:uppercase;letter-spacing:.13em;color:#123ed6}
 .page h1{font-weight:720;letter-spacing:-.075em;font-size:clamp(56px,6.35vw,90px);line-height:1.02;margin:25px 0}
@@ -17,20 +17,19 @@
 .phone{max-width:330px;margin:auto;background:#f1f5fa;border:7px solid #0a1831;border-radius:40px;box-shadow:0 22px 50px #041b694d;overflow:hidden;font-size:13px}
 .brand{background:white;padding:17px 17px 12px;color:#133fad;font-weight:600;font-size:12px}
 .brand b{font-size:18px;letter-spacing:-.06em}
-.body{padding:19px 15px;min-height:390px}
+.body{padding:19px 15px;min-height:342px}
 .page .body h2{font-size:25px;letter-spacing:-.045em;font-weight:700;line-height:1.2}
 .body p{color:#53627a;margin:5px 0 14px;line-height:1.4}
 .metric{background:linear-gradient(115deg,#0b2465,#164cdb);border-radius:20px;color:white;padding:16px;font-size:13px}
-.metric strong{display:block;font-size:35px;letter-spacing:-.04em;line-height:1.3}
-.bars{display:flex;align-items:flex-end;gap:7px;margin:0 0 5px}
-.bars i{flex:1;background:#8ab8ff;border-radius:4px}
-.bars i:last-child{background:#adf5d9}
+.metric b{display:block;font-size:12px;color:#c4e4ff;margin-bottom:8px}
+.metric div{font-size:15px;line-height:1.4}
+.next{display:flex;justify-content:space-between;align-items:center;background:#103ed7;color:white;font-weight:650;cursor:pointer;border-radius:14px;min-height:44px;padding:10px 14px;width:calc(100% - 30px);margin:0 15px 14px}
+.next:hover{background:#072b9c}
+.page :is(button,a,summary):focus-visible{outline:3px solid #008abc;outline-offset:2px}
 .row{padding:14px 12px;background:white;border-radius:15px;margin-top:10px}
-.row div{gap:8px}
-.row span{color:#1243bd;font-weight:650;text-align:right;font-size:12px}
 .row p{margin:8px 0 0}
 .tabs{background:white;padding:8px 5px 12px;gap:0}
-.tabs button{font:600 11px var(--font-body,Arial),sans-serif;display:grid;justify-items:center;gap:5px;color:#53627a;cursor:pointer;border:0;border-radius:12px;padding:8px 2px;background:transparent;flex:1}
+.tabs button{font:600 10px var(--font-body,Arial),sans-serif;display:grid;justify-items:center;gap:5px;color:#53627a;cursor:pointer;border:0;border-radius:12px;padding:8px 2px;background:transparent;flex:1}
 .tabs button[aria-pressed=true]{color:#103dd1;background:#e6f0ff}
 .details{align-items:flex-start;margin:84px 0;gap:7%}
 .details>div{flex:1}
@@ -53,3 +52,15 @@
 .shots a{scroll-snap-align:start}
 .download{display:inline-block;background:#081830;color:white!important;border-radius:16px;padding:15px 24px;font-weight:650;text-decoration:none}
 @media(max-width:960px){.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}.shots a{flex:0 0 min(68vw,270px)}}
+
+.page :is(section, .stage){scroll-margin-top:104px}
+.page .guide{margin-top:76px}
+.guide h2{margin:12px 0 28px;max-width:23ch}
+.guide a,.note a{color:#103bbd;text-decoration:underline;text-underline-offset:3px}
+.guide dl{margin:0}
+.line{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:18px;padding:24px 0;border-top:1px solid #cbd6e6}
+.line dt{font-size:20px;letter-spacing:-.035em;line-height:1.35;font-weight:700}
+.line dd{margin:0;max-width:68ch;color:#354a67}
+.line small{display:block;color:#1644bf;letter-spacing:0;font-size:14px;font-weight:600;margin-top:5px}
+.page .scope{max-width:78ch;color:#405372;margin-top:10px}
+@media(max-width:680px){.line{grid-template-columns:1fr;gap:12px}.page .guide,.gallery{margin-top:52px}.body{min-height:352px}.stage{border-radius:24px;padding:20px 8px 16px}.tabs button{min-width:0}}

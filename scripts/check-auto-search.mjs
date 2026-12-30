@@ -81,3 +81,29 @@ for (const path of [hub, ...trades.slice(0,2)]) {
   assert.equal((work.match(/href="https:\/\//g) || []).length,2 * count)
   if (path !== hub) assert.match(main(path), /id="job-preview"/)
 }
+
+// The public tour should be useful without interacting or signing in.
+const portal = '/client-portal'
+assert.ok(sitemap.includes(base + portal) && index.includes(base + portal))
+const html = page(portal)
+assert.ok(html.includes('rel="canonical" href="' + base + portal + '"'))
+const portalBody = main(portal)
+for (const id of ['tour','plans','workshop','visibility','screens']) assert.ok(portalBody.includes('id="' + id + '"'))
+for (const plan of PLANS) assert.ok(portalBody.replace(/<!--.*?-->/g,'').includes('A$' + plan.monthly + '/month'))
+assert.match(portalBody, /Claude only/)
+assert.match(portalBody, /separate <a[^>]+>BluePeek Reviews app/)
+const app = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
+  .map(m => JSON.parse(m[1])).find(x => x['@type'] === 'SoftwareApplication')
+assert.equal(app?.url, base + portal)
+assert.ok(links(portalBody).includes('/websites-for-mechanics#job-preview'))
+for (const url of app.screenshot) {
+  assert.ok(portalBody.includes(url.slice(base.length)))
+  assert.ok(read('public' + url.slice(base.length)).length)
+}
+const sources = [hub,...trades,'/industries/mechanics','/industries/tradies','/website-design','/website-design-gold-coast','/website-design-australia','/ai-phone-agents','/google-reviews','/seo-gold-coast']
+for (const path of sources) {
+  const refs = links(main(path)).filter(h => h.startsWith(portal + '#'))
+  assert.ok(refs.length, 'Missing tour link on ' + path)
+  for (const ref of refs) assert.ok(portalBody.includes('id="' + ref.split('#')[1] + '"'), ref)
+}
+console.log('Verified the portal, its screenshots and contextual links from ' + sources.length + ' pages.')

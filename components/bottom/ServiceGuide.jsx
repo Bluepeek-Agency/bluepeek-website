@@ -27,7 +27,7 @@ export const guides={
   ['Check the map results separately','Google Maps weighs relevance, distance and prominence. We check the profile category, address, hours and website link. A driver across town can see different results for the same search.'],
   ['Measure enquiries','We compare searches, impressions, clicks and average position in Search Console. Then we check tracked calls and forms. If impressions rise but clicks stay flat, we look at the page title and the results around it.']],
   faq:[['What does average position mean?','It averages the position of your highest result across impressions. A position of 8 doesn’t mean every customer sees you eighth. Device, query and location all matter.'],['How do I know what needs fixing?','Start with the free audit. If an important page is missing, we check indexing first. If it gets visits but few calls, we check the offer, mobile layout and booking path.'],['Can you guarantee first place?','No. Google decides which results to show. We track changes against your starting point and explain what we changed.']],
-  links:[['Local SEO across Australia','/local-seo'],['Google Business Profile management','/google-business-profile-management'],['See client work','/work']]},
+  links:[['See SEO and AI reports in BluePeek Portal','/client-portal#visibility'],['Local SEO across Australia','/local-seo'],['Google Business Profile management','/google-business-profile-management'],['See client work','/work']]},
  'google-reviews':{
   nav:'Google review automation',metaTitle:'Automated Google Review Requests by SMS & Email',
   headline:'A review request |after every job.',
@@ -40,8 +40,8 @@ export const guides={
   ['Pick a trigger','Add a customer individually, or connect compatible job or invoicing software. A completed job or paid invoice can start an automated request once the integration is configured.'],
   ['Write the request','Choose SMS or email, personalise the template and set a delay. Send the same invitation to eligible customers who have agreed to hear from you, whatever their experience.'],
   ['Check requests in the web app','Open ReviewFlow to see customers, requests and automations. Use Templates to update your message and Automations to change the timing for future jobs.']],
-  faq:[['Which app do I use?','ReviewFlow runs in your browser and manages requests. The free Bluepeek Reviews iPhone app reads and writes NFC tags. Your customers don’t need either app.'],['Do I need a card?','No. SMS and email work without a card. A card gives customers another way to leave feedback while they’re still with you.'],['Can I send only happy customers to Google?','No. Ask for honest feedback and give everyone the same Google review link.']],
-  links:[['Open ReviewFlow','https://app.bluepeek.online/reviewflow'],['Download Bluepeek Reviews for iPhone',apple]]},
+  faq:[['Which app do I use?','BluePeek Portal shows your connected Google rating and review count. ReviewFlow runs in your browser and manages requests. The free Bluepeek Reviews iPhone app reads and writes NFC tags. Your customers don’t need either app.'],['Do I need a card?','No. SMS and email work without a card. A card gives customers another way to leave feedback while they’re still with you.'],['Can I send only happy customers to Google?','No. Ask for honest feedback and give everyone the same Google review link.']],
+  links:[['See review reporting in BluePeek Portal','/client-portal#workshop'],['Open ReviewFlow','https://app.bluepeek.online/reviewflow'],['Download Bluepeek Reviews for iPhone',apple]]},
  'google-review-cards':{
   nav:'NFC Google review cards',metaTitle:'Buy NFC Google Review Cards, Plaques & Stands Australia',
   headline:'Google reviews |in one tap.',
@@ -66,8 +66,8 @@ export const guides={
   ['Answer and qualify','The assistant introduces itself, asks what the caller needs and confirms their name and callback number. It uses approved answers for routine questions and passes unusual requests to your team.'],
   ['Check availability','With a connected Google Calendar and booking rules, the assistant can check a time and create a booking. Without confirmed availability, it records a preferred time for your team to confirm.'],
   ['Follow up after the call','Choose who receives the call summary by email and which bookings get an SMS confirmation. For an after-hours callback, the team gets the caller’s details, reason and preferred time for the next business day.']],
-  faq:[['What does it cost?','A$199 per month with no setup fee. Tell us your expected call volume so we can confirm minute allowances, usage charges and any carrier forwarding costs before you switch on.'],['Can someone speak to a person?','Set a transfer number for staffed hours. When nobody is available, the assistant can take a message and request a callback.'],['What do I need to connect?','You need access to your phone forwarding settings. For bookings and notifications, connect your calendar and confirm the email addresses and SMS settings you want to use.']],
-  links:[['Missed call recovery','/missed-call-recovery'],['Business automation','/ai-automation-australia']]}
+  faq:[['What does it cost?','A$199 per month on its own with no setup fee. The Scale website plan includes the AI receptionist. Portal clients can review call summaries in AI Agent. Tell us your expected call volume so we can confirm minute allowances, usage charges and any carrier forwarding costs before you switch on.'],['Can someone speak to a person?','Set a transfer number for staffed hours. When nobody is available, the assistant can take a message and request a callback.'],['What do I need to connect?','You need access to your phone forwarding settings. For bookings and notifications, connect your calendar and confirm the email addresses and SMS settings you want to use.']],
+  links:[['Try the workshop phone demo','/client-portal#tour'],['Missed call recovery','/missed-call-recovery'],['Business automation','/ai-automation-australia']]}
 }
 
 for(const g of Object.values(guides)) g.h1=g.headline.replace('|','')

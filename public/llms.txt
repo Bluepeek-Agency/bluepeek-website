@@ -14,6 +14,10 @@
 - The four-person team usually launches straightforward sites in one week once content and access are ready. Custom integrations can take longer. On full payment clients own the content and final website delivered.
 - Reviews: Bluepeek never gates Google reviews by star rating and does not publish invented results or testimonials.
 
+## BluePeek Portal
+- [Client portal, workshop demo and plan comparison](https://www.bluepeek.com.au/client-portal) covers website leads, supported edits, change requests, reports, Google review follow-up and the optional AI voice receptionist. ReviewFlow manages request timing and templates. Tap cards use the separate BluePeek Reviews app.
+- AI search visibility samples Claude answers. Technical readiness is separate. The report does not measure ChatGPT, Gemini or Perplexity rankings.
+
 ## Auto trades
 - The portfolio covers 31 automotive businesses. Six examples link to live customer tasks and project reports.
 - [Detailing quote calculator demo](https://www.bluepeek.com.au/car-detailing-websites#job-preview) uses sample rates only.
