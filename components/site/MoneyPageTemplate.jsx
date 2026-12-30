@@ -2,6 +2,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { CASE_CONTENT } from '../../lib/content'
 import { ArrowRight, ChevronRight, Phone } from 'lucide-react'
+import AutomotiveWork from './AutomotiveWork'
+import JobPreview from './JobPreview'
 import SiteHeader from './SiteHeader'
 import SiteFooter from './SiteFooter'
 import EnquireWidget from '../EnquireWidget'
@@ -20,6 +22,7 @@ import { CASE_STUDIES, u } from '../../lib/site'
  * Content shape is documented in lib/pages/README (see lib/pages/index.js).
  */
 export default function MoneyPageTemplate({ page, breadcrumb }) {
+  const preview = page.slug === 'car-detailing-websites' ? 'detailing' : page.slug === 'websites-for-mechanics' ? 'workshop' : null
   const stage = page.stage || stageOf(page.slug)?.id
   const related = (page.related || []).map(linkFor).filter(Boolean)
   const guides = (page.guides || []).map(getPostBySlug).filter(Boolean)
@@ -53,6 +56,8 @@ export default function MoneyPageTemplate({ page, breadcrumb }) {
             <p className="bp-mp-lead"><RichText text={page.lead} /></p>
             <div className="bp-mp-actions">
               <a href="#audit" className="bp-mp-btn">{cta.label} <ArrowRight size={16} aria-hidden="true" /></a>
+              {preview && <a className="bp-inline-link" href="#job-preview">{preview === 'detailing' ? 'Try the quote calculator' : 'Try a booking request'}</a>}
+              {page.slug === 'auto-trades' && <a className="bp-inline-link" href="#live-work">Explore six live websites</a>}
               <a href="tel:0402923253" className="bp-mp-call"><Phone size={15} aria-hidden="true" /> Call Jac on 0402 923 253</a>
             </div>
           </header>
@@ -68,6 +73,8 @@ export default function MoneyPageTemplate({ page, breadcrumb }) {
         </div>
 
         <div className="bp-mp-wrap bp-mp-body">
+          <AutomotiveWork slug={page.slug} />
+          {preview && <JobPreview type={preview} />}
           {page.sections.map((s, i) => (
             <section key={i} id={s.id} className="bp-mp-section">
               <h2>{s.h2}</h2>

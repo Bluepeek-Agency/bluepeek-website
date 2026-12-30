@@ -44,7 +44,7 @@ export default function AboutPage() {
             <section>
               <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-4" style={{ color: 'var(--ink)' }}>Who we are</h2>
               <p className="text-base leading-relaxed mb-4" style={{ color: 'var(--text)' }}>
-                Bluepeek is a Gold Coast-based web design and AI automation studio. We are a small, hands-on team - Jac Thomas-Rees and Zach Colville - working directly with local business owners right across Australia, rather than handing clients off between account managers.
+                Bluepeek is a Gold Coast-based web design and AI automation studio. Our four-person team includes founders Jac Thomas-Rees and Zach Colville, who work directly with local business owners across Australia.
               </p>
               <p className="text-base leading-relaxed" style={{ color: 'var(--text)' }}>
                 We started in Perth building sites for local businesses. Our <Link className="bp-inline-link" href="/industries/auto-trades">31 automotive projects</Link> include <Link className="bp-inline-link" href="/websites-for-mechanics">mechanic workshops</Link>, <Link className="bp-inline-link" href="/car-detailing-websites">detailers and coating studios</Link>, panel beaters and 4WD specialists. See <Link className="bp-inline-link" href="/blog/automotive-website-examples">five website examples</Link> with screenshots, dates and enquiry counts.
@@ -89,7 +89,7 @@ export default function AboutPage() {
             <section>
               <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-4" style={{ color: 'var(--ink)' }}>How we work</h2>
               <p className="text-base leading-relaxed mb-4" style={{ color: 'var(--text)' }}>
-                Bluepeek builds premium-quality websites without big-agency prices. Most straightforward projects go live within one to two weeks once content is ready. There are no lock-in contracts, and clients own their website, domain and content outright - they can take it elsewhere at any time.
+                Bluepeek builds premium-quality websites without big-agency prices. Our usual turnaround is one week once the content and access are ready. Custom integrations can take longer. There are no lock-in contracts, and clients own their website, domain and content outright - they can take it elsewhere at any time.
               </p>
               <p className="text-base leading-relaxed" style={{ color: 'var(--text)' }}>
                 Bluepeek holds a 5.0-star rating on Google.

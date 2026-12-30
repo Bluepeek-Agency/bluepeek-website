@@ -128,3 +128,32 @@
 
 /* Five nav links: keep each on one line */
 .bp-desktop-nav a{white-space:nowrap}
+
+/* Live workshop examples and interactive enquiry previews */
+.bp-live-work,.bp-job{scroll-margin-top:100px}
+.bp-live-grid,.bp-job-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.bp-live-grid article,.bp-job-panel{overflow:hidden;border:1px solid var(--hairline);border-radius:14px;background:var(--surface)}
+.bp-live-grid article,.bp-live-info,.bp-job-inputs,.bp-job-ticket{display:flex;flex-direction:column}
+.bp-live-shot{display:block;background:var(--bg-2);border-bottom:1px solid var(--hairline)}
+.bp-live-shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.bp-live-info{padding:20px;flex:1}
+.bp-live-info h3{margin:6px 0 10px;font-size:21px}
+.bp-live-info p,.bp-job-ticket p{font-size:15px;line-height:1.55}
+.bp-live-info small{font-size:13px;color:var(--lapiz-deep)}
+.bp-live-info>div{margin-top:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.bp-live-info a{color:var(--lapiz);font-size:14px;display:inline-flex;gap:3px;align-items:center;min-height:36px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.bp-job-panel{gap:0;margin-bottom:12px}
+.bp-job-inputs,.bp-job-ticket{padding:clamp(20px,3vw,30px)}
+.bp-job-inputs{gap:14px}
+.bp-job-panel span{font-size:12px;text-transform:uppercase;letter-spacing:.09em;font-weight:700;color:var(--lapiz)}
+.bp-job-inputs label{font-weight:600;font-size:14px;color:var(--ink)}
+.bp-job-inputs select{font-weight:400;font-size:16px;color:var(--ink);background:white;border:1px solid #afb8c8;border-radius:7px;width:100%;min-height:46px;padding:6px 10px;margin-top:5px}
+.bp-job-check{display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer}
+.bp-job-check input{width:18px;height:18px;accent-color:var(--lapiz)}
+.bp-job-ticket{background:#0c214b;color:#e1eafe}
+.bp-job-ticket span{color:#94ddee}
+.bp-job-ticket strong{font-size:clamp(26px,4vw,36px);letter-spacing:-.035em;color:#fff;margin:8px 0}
+.bp-job-ticket>div{margin-top:auto;border-top:1px dashed #8a9bba;padding-top:14px;font-size:14px}
+.bp-job-ticket b{display:block;color:white;margin-bottom:3px}
+.bp-job small{display:block;font-size:14px;line-height:1.6}
+@media(max-width:680px){.bp-live-grid,.bp-job-panel{grid-template-columns:minmax(0,1fr)}}

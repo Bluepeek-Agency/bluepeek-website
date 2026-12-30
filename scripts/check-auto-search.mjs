@@ -74,3 +74,10 @@ for (const plan of PLANS) {
 }
 assert.ok(index.includes(starterPrice))
 console.log('Checked ' + paths.length + ' commercial pages and guides, ' + stories.length + ' client reports and ' + sitemap.length + ' sitemap URLs.')
+for (const path of [hub, ...trades.slice(0,2)]) {
+  const work = main(path).split('id="live-work"')[1].split('</section>')[0]
+  const count = path === hub ? 6 : 2
+  assert.equal((work.match(/<article>/g) || []).length,count)
+  assert.equal((work.match(/href="https:\/\//g) || []).length,2 * count)
+  if (path !== hub) assert.match(main(path), /id="job-preview"/)
+}
