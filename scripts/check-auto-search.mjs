@@ -61,5 +61,9 @@ for (const url of sitemap.filter(url => url.startsWith(base + '/blog/'))) {
   const text = main(url.slice(base.length)).replace(/<[^>]+>/g, '')
   assert.doesNotMatch(text, /first month (is )?free|free first month|\$5,215|\$1,639|\$149 (a|per) month|\$149\/mo/i, url)
 }
+for (const plan of PLANS) {
+  assert.ok(index.includes(plan.name + ' A$' + plan.monthly + '/month'), plan.name)
+  assert.ok(main('/terms').includes('A$' + plan.monthly), plan.name)
+}
 assert.ok(index.includes(starterPrice))
 console.log('Checked ' + paths.length + ' commercial pages and guides, ' + stories.length + ' client reports and ' + sitemap.length + ' sitemap URLs.')

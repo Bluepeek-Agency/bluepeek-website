@@ -9,7 +9,7 @@ import JsonLd from '../../components/seo/JsonLd'
 
 export const metadata = {
   title: 'About Bluepeek - Gold Coast Web Design & AI Studio',
-  description: 'Bluepeek is a Gold Coast web design and AI automation studio serving businesses across Australia. Custom websites, 24/7 AI chatbots, lead capture and local SEO.',
+  description: 'Meet the founders of Bluepeek, a Gold Coast web design and SEO studio specialising in Australian auto trades. Explore 32 automotive website projects.',
   alternates: { canonical: '/about' },
   openGraph: {
     title: 'About Bluepeek - Gold Coast Web Design & AI Studio',
@@ -37,7 +37,7 @@ export default function AboutPage() {
           </h1>
 
           <p className="text-base md:text-lg leading-relaxed mb-10" style={{ color: 'var(--text)' }}>
-            Bluepeek is a web design and AI automation studio based on the Gold Coast, Queensland, serving small businesses across Australia.
+            Bluepeek is a web design and SEO studio in Molendinar on the Gold Coast. We work across Australia and specialise in automotive businesses.
           </p>
 
           <div className="space-y-9">
@@ -47,7 +47,7 @@ export default function AboutPage() {
                 Bluepeek is a Gold Coast-based web design and AI automation studio. We are a small, hands-on team - Jac Thomas-Rees and Zach Colville - working directly with local business owners right across Australia, rather than handing clients off between account managers.
               </p>
               <p className="text-base leading-relaxed" style={{ color: 'var(--text)' }}>
-                We started in Perth building websites for tradies, mechanics, barbers and salons, and now work with small businesses right across Australia.
+                We started in Perth building sites for local businesses. Our <Link className="bp-inline-link" href="/industries/auto-trades">32 automotive projects</Link> include <Link className="bp-inline-link" href="/websites-for-mechanics">mechanic workshops</Link>, <Link className="bp-inline-link" href="/car-detailing-websites">detailers and coating studios</Link>, panel beaters and 4WD specialists. See <Link className="bp-inline-link" href="/blog/automotive-website-examples">five website examples</Link> with screenshots, dates and enquiry counts.
               </p>
             </section>
 
