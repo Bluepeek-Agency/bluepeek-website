@@ -24,6 +24,7 @@ export default function WorkPage() {
           <header className="bp-mp-hero">
             <h1>Case studies</h1>
             <p className="bp-mp-lead">Real projects for real Australian businesses. Each one explains what the business needed, what we built and which services it used, with a link to the live site. We only publish measured results where we have the data to back them up.</p>
+            <p>For automotive work, compare <Link className="bp-inline-link" href="/websites-for-mechanics#workshop-results">eight mechanic websites and 81 form enquiries</Link> across different 2026 reporting periods. Explore <Link className="bp-inline-link" href="/industries/auto-trades#live-work">six live automotive projects</Link> or check <Link className="bp-inline-link" href="/websites-for-mechanics#pricing">current workshop website prices</Link>.</p>
           </header>
           <section className="bp-mp-section">
             <h2>Client projects</h2>

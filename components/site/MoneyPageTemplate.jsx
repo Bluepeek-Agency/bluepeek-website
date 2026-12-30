@@ -3,6 +3,8 @@ import Image from 'next/image'
 import { CASE_CONTENT } from '../../lib/content'
 import { ArrowRight, ChevronRight, Phone } from 'lucide-react'
 import AutomotiveWork from './AutomotiveWork'
+import WorkshopResults from './WorkshopResults'
+import { dataFile, workshopRecords } from '../../lib/automotive-records'
 import JobPreview from './JobPreview'
 import SiteHeader from './SiteHeader'
 import SiteFooter from './SiteFooter'
@@ -74,6 +76,7 @@ export default function MoneyPageTemplate({ page, breadcrumb }) {
 
         <div className="bp-mp-wrap bp-mp-body">
           <AutomotiveWork slug={page.slug} />
+          {preview === 'workshop' && <WorkshopResults records={workshopRecords} download={dataFile} />}
           {preview && <JobPreview type={preview} />}
           {page.sections.map((s, i) => (
             <section key={i} id={s.id} className="bp-mp-section">

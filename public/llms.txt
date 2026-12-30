@@ -21,6 +21,7 @@
 ## Auto trades
 - The portfolio covers 31 automotive businesses. Six examples link to live customer tasks and project reports.
 - [Detailing quote calculator demo](https://www.bluepeek.com.au/car-detailing-websites#job-preview) uses sample rates only.
+- [Eight mechanic website reports](https://www.bluepeek.com.au/websites-for-mechanics#workshop-results) recorded 81 form enquiries across four states. The windows differ and are included in the 15-site study. Form counts exclude calls and do not measure confirmed jobs.
 - [Workshop booking request demo](https://www.bluepeek.com.au/websites-for-mechanics#job-preview)
 - [Automotive website design and dated client results](https://www.bluepeek.com.au/industries/auto-trades)
 - [Car detailing and ceramic coating websites](https://www.bluepeek.com.au/car-detailing-websites)

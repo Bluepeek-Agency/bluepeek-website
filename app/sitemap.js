@@ -22,14 +22,14 @@ export default function sitemap() {
   Object.values(INDUSTRY_PAGES).forEach(p => add(industryPath(p.slug), 0.8, p.updated))
   add('/seo-audit', 0.8)
   add('/about', 0.7, '2026-12-30')
-  add('/work', 0.7)
+  add('/work', 0.7, '2026-12-30')
   add('/gallery', 0.6)
   add('/blog', 0.7, '2026-12-30')
   add('/faq', 0.6)
   SERVICES.forEach(s => add(u.service(s.slug), 0.7))
   Object.values(TRADE_WEBSITES).forEach(p => add(u.industry(p.slug), 0.9, p.updated))
   INDUSTRIES.forEach(i => add(u.industry(i.slug), 0.6))
-  CASE_STUDIES.forEach(c => add(u.work(c.slug), 0.6))
+  CASE_STUDIES.forEach(c => add(u.work(c.slug), 0.6, c.slug === 'superior-garage' ? '2026-12-30' : undefined))
   BLOG_POSTS.forEach(p => add(`/blog/${p.slug}`, 0.6, p.updated || p.date))
   return entries
 }

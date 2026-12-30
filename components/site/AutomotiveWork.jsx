@@ -9,11 +9,12 @@ const detail = ['attention-detailing', 'ceramic-coating-gold-coast']
 const workshop = ['auto-ace-garage', 'freddys-auto-care']
 const repair = ['malaga-smash-repair', 'htw-offroad']
 const examples = {
-  'auto-trades': [...detail, ...workshop, ...repair],
+  'auto-trades': [...workshop, repair[0], 'a-grade-tyre-auto', detail[0], repair[1]],
   'car-detailing-websites': detail,
   'websites-for-mechanics': workshop,
 }
 const tasks = {
+  'a-grade-tyre-auto': ['See the tyre booking form', '/book', 'A driver can request a time for tyres or mechanical work, or call for an urgent job. The website recorded five forms from 13 September to 14 October 2026.'],
   'attention-detailing': ['Compare detail packages', '/car-detailing-packages/', 'See how a customer chooses a package before requesting a time. The website recorded 270 quote forms across all channels from 21 September to 27 December 2026.', '/blog/automotive-website-enquiries#detailing'],
   'ceramic-coating-gold-coast': ['See the vehicle quote form', '/contact/', 'Follow the path from paint preparation to a vehicle-specific enquiry. The website received 16 forms from 21 September to 14 October 2026.'],
   'auto-ace-garage': ['See the booking request', '/bookings', 'The customer describes the vehicle and the job before the mechanic confirms a time. We built 11 service pages and a guide to nearby suburbs.'],
@@ -29,7 +30,7 @@ export default function AutomotiveWork({ slug }) {
     : 'Mechanic websites by Bluepeek in Queensland and Victoria'
   return <section id="live-work" className="bp-mp-section bp-live-work">
     <h2>{title}</h2>
-    <p>Open the live customer page or read the project report. Form counts include all traffic sources and exclude phone calls. They measure enquiries only.</p>
+    <p>Visit each client site to check the BluePeek credit in the footer, or open the project report. Form counts include all traffic sources and exclude phone calls. They measure enquiries only.</p>
     <div className="bp-live-grid">
       {ids.map(id => {
         const project = CLIENT_POSTS.find(p => p.client.id === id)

@@ -56,6 +56,7 @@ for (const path of paths) {
   }
   for (const href of new Set(links(body))) {
     const [destination, anchor] = href.split('#')
+    if (destination === '/data/automotive-enquiries-2026.csv') continue
     const target = page(destination)
     if (anchor) assert.ok(target.includes('id="' + anchor + '"'), path + ' broken link ' + href)
   }
@@ -107,3 +108,43 @@ for (const path of sources) {
   for (const ref of refs) assert.ok(portalBody.includes('id="' + ref.split('#')[1] + '"'), ref)
 }
 console.log('Verified the portal, its screenshots and contextual links from ' + sources.length + ' pages.')
+
+const mechanicsPath = '/websites-for-mechanics'
+for (const path of [mechanicsPath,hub]) {
+  const services = [...page(path).matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
+    .map(m => JSON.parse(m[1])).find(x => x['@type'] === 'Service')
+  assert.deepEqual(services.offers.map(o => o.price),PLANS.map(p => p.monthly))
+  for (const o of services.offers) {
+    assert.equal(o.priceCurrency,'AUD')
+    assert.equal(o.priceSpecification.unitCode,'MON')
+    assert.equal(o.priceSpecification.price,o.price)
+    assert.ok(main(path).includes(o.description))
+  }
+  assert.doesNotMatch(main(path),/\$149\b|first month (is )?free/i)
+}
+const csvPath = '/data/automotive-enquiries-2026.csv'
+const studyPath = '/blog/automotive-website-enquiries'
+const csv = output(csvPath.slice(1) + '.body').trim().split(/\r?\n/).slice(1)
+  .map(row => row.slice(1,-1).split('","'))
+assert.equal(csv.length,15)
+assert.equal(new Set(csv.map(r => r[3])).size,15)
+const selected = csv.filter(row => row[5].startsWith('mechanic '))
+const sum = rows => rows.reduce((n,row) => n + Number(row[9]),0)
+assert.equal(sum(csv),222)
+assert.equal(sum(selected),81)
+assert.equal(selected.length,8)
+assert.equal(sum(selected.filter(r => r[6]==='Outside 10')),55)
+for (const path of [studyPath,mechanicsPath]) assert.ok(links(main(path)).includes(csvPath))
+for (const row of csv) {
+  assert.equal(row.length,11)
+  const report = row[10].slice(base.length)
+  assert.ok(links(main(studyPath)).includes(report))
+  assert.ok(main(studyPath).includes('href="' + row[3] + '"'))
+  assert.ok(row[7] < row[8])
+  assert.ok(main(report).toLowerCase().includes(row[5].toLowerCase()),row[5])
+  if (selected.includes(row)) assert.ok(links(main(mechanicsPath)).includes(report))
+}
+for (const path of ['/work','/work/superior-garage','/industries/mechanics',hub,studyPath]) {
+  assert.ok(links(main(path)).includes(mechanicsPath + '#workshop-results'),path)
+}
+console.log('Verified monthly offers, 15 CSV records, eight workshop results and five referral paths.')

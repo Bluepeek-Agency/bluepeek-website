@@ -16,6 +16,11 @@ export default function RichText({ text }) {
     if (m.index > last) out.push(text.slice(last, m.index))
     if (m[1]) {
       const [, label, href] = m
+      if (href.startsWith('/data/') && href.endsWith('.csv')) {
+        out.push(<a key={m.index} href={href} className="bp-inline-link" download>{label}</a>)
+        last = TOKEN.lastIndex
+        continue
+      }
       out.push(href.startsWith('/')
         ? <Link key={m.index} href={href} className="bp-inline-link">{label}</Link>
         : <a key={m.index} href={href} className="bp-inline-link" target="_blank" rel="noopener noreferrer">{label}</a>)
