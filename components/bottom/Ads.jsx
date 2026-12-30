@@ -115,14 +115,14 @@ export default function Ads() {
         <p className={s.lit}>We write Google and Meta campaigns for <b>your services and your suburbs</b>, track <b>every call and form</b>, and tune them <b>every week</b>.</p>
         <dl className={s.stats}>
           <div>
-            <dt>Your first month</dt>
+            <dt>One platform</dt>
             <dd className={s.num}>$199</dd>
-            <dd className={s.what}>to build and launch</dd>
+            <dd className={s.what}>per month, setup included</dd>
           </div>
           <div>
-            <dt>Then</dt>
+            <dt>Both platforms</dt>
             <dd className={s.num}>$299<span className={s.per}>/mo</span></dd>
-            <dd className={s.what}>management and tracking</dd>
+            <dd className={s.what}>management only, ad spend separate</dd>
           </div>
           <div>
             <dt>Optimised</dt>

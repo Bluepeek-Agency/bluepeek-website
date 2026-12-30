@@ -15,7 +15,7 @@ export default function TermsPage() {
       <h2 className="text-xl font-semibold pt-2">Our services</h2>
       <p>{SITE.name} designs, builds and maintains websites and related digital and AI systems for businesses. The specific scope, deliverables, fees and timeline for any project are set out in the proposal or invoice we agree with you before work begins.</p>
       <h2 className="text-xl font-semibold pt-2">Fees and payment</h2>
-      <p>For new business subscriptions agreed from 29 December 2026, Starter costs A$199, Growth A$499 and Scale A$799 per month. There is no setup fee. The first month is payable at signup and renews monthly at the agreed price unless cancelled. Your quote confirms the currency, applicable taxes, scope and dates. Existing agreements and separately quoted projects keep their agreed terms. Advertising spend is separate and requires your approval.</p>
+      <p>For new business subscriptions agreed from 29 December 2026, Starter costs A$199, Growth A$499 and Scale A$649 per month. There is no setup fee. The first month is payable at signup and renews monthly at the agreed price unless cancelled. Your quote confirms the currency, applicable taxes, scope and dates. Existing agreements and separately quoted projects keep their agreed terms. Advertising spend is separate and requires your approval.</p>
       <h2 className="text-xl font-semibold pt-2">Ownership and content</h2>
       <p>On full payment, you own the content and final website we deliver for your business. You are responsible for ensuring any material you supply (text, images, logos) is accurate and that you hold the rights to use it.</p>
       <h2 className="text-xl font-semibold pt-2">Cancellation</h2>

@@ -87,7 +87,7 @@ const services = [
     "ai"
   ]
 ];
-const rates = {"uk":{},"au":{"google":199,"meta":199,"both":299,"ai":199,"reviews":99}};
+const rates = {"uk":{"google":99,"meta":99,"both":149,"reviews":49,"follow":49,"ai":99},"au":{"google":199,"meta":199,"both":299,"reviews":99,"follow":99,"ai":199}};
 export default function PlanDetails({name,price,uk,onChoose}) {
   const ref=useRef(null);
   const [active,setActive]=useState(-1);
@@ -109,10 +109,13 @@ export default function PlanDetails({name,price,uk,onChoose}) {
         <div style={{background:'#0d2851',color:'white',padding:'20px 22px',position:'sticky',top:0,zIndex:1}}>
           <button type="button" aria-label="Close breakdown" onClick={()=>ref.current?.close()} style={{float:'right',border:0,borderRadius:30,width:36,height:36,background:'#ffffff25',color:'white',cursor:'pointer',fontSize:23}}>×</button>
           <div style={{fontSize:23,fontWeight:700}}>{name} · {price}<span style={{fontSize:14,fontWeight:450}}>/month</span></div>
+          {name==='Scale' && Number(price.replace(/[^0-9.]/g,''))===(uk?319:649) && (
+            <p style={{marginTop:8,fontSize:15,fontWeight:600}}>Save {uk?'£29':'A$49'} a month compared with buying Growth and the AI receptionist separately ({uk?'£348':'A$698'}/month).</p>
+          )}
           <div style={{color:'#cce1ff',fontSize:13,marginTop:4}}>No setup fee · First month due at signup · Cancel anytime</div>
         </div>
         <div style={{padding:'18px 20px'}}>
-          <p style={{fontSize:14,margin:'0 0 14px',color:'#415576'}}>All {limit} services below are included. Tap a service to see how we set it up and manage it. Prices on the right are for buying separately.</p>
+          <p style={{fontSize:14,margin:'0 0 14px',color:'#415576'}}>All {limit} items below are included. Tap a service to see how we set it up and manage it. Prices on the right are standalone monthly rates.</p>
           {services.slice(0,limit).map(([title,why,start,ongoing,key],i)=>(
             <div key={key} style={{borderTop:'1px solid #dde4ef'}}>
               <button type="button" aria-expanded={active===i} onClick={()=>setActive(active===i?-1:i)} style={{display:'grid',alignItems:'center',gridTemplateColumns:'1fr auto 18px',gap:10,width:'100%',padding:'14px 0',textAlign:'left',background:'white',border:0,cursor:'pointer',color:'#112a49',fontSize:15,fontWeight:620}}>
@@ -122,12 +125,12 @@ export default function PlanDetails({name,price,uk,onChoose}) {
                 <strong>{why}</strong>
                 <div style={{marginTop:12,fontWeight:700}}>Setup</div>{start}
                 <div style={{marginTop:12,fontWeight:700}}>Ongoing service</div>{ongoing}
-                {(key==='google'||key==='meta') && <div style={{marginTop:12}}>Google and Meta management together, without a website plan · {standalone('both')}. Media spend is separate.</div>}
+                {(key==='google'||key==='meta') && <div style={{marginTop:12}}>Both platforms together · {standalone('both')}. Media spend is separate.</div>}
                 {standalone(key)==='By quote' && <div style={{marginTop:12}}>Included in {name}. Ask for a separate quote if you only need this service.</div>}
               </div>}
             </div>
           ))}
-          <p style={{fontSize:13,color:'#415576',margin:'12px 0'}}>We confirm standalone setup costs in writing. Advertising spend is separate from management fees. Ask us about any usage charges before signing up.</p>
+          <p style={{fontSize:13,color:'#415576',margin:'12px 0'}}>Setup is included at the listed rates. Advertising spend is separate from management fees. Ask us about any usage charges before signing up.</p>
           {onChoose && <button type="button" onClick={()=>{ref.current?.close();onChoose()}} style={{width:'100%',padding:14,color:'white',background:'#1456cb',fontWeight:650,borderRadius:12,cursor:'pointer'}}>Enquire about {name}</button>}
         </div>
       </div>
