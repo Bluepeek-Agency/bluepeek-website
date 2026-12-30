@@ -19,7 +19,7 @@
 - AI search visibility samples Claude answers. Technical readiness is separate. The report does not measure ChatGPT, Gemini or Perplexity rankings.
 
 ## Auto trades
-- The portfolio covers 31 automotive businesses. Six examples link to live customer tasks and project reports.
+- [31 mechanic and auto trade website examples](https://www.bluepeek.com.au/work/automotive) across five states. Each links to the live customer task and the original project report.
 - [Detailing quote calculator demo](https://www.bluepeek.com.au/car-detailing-websites#job-preview) uses sample rates only.
 - [Eight mechanic website reports](https://www.bluepeek.com.au/websites-for-mechanics#workshop-results) recorded 81 form enquiries across four states. The windows differ and are included in the 15-site study. Form counts exclude calls and do not measure confirmed jobs.
 - [Workshop booking request demo](https://www.bluepeek.com.au/websites-for-mechanics#job-preview)

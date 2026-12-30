@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { CASE_STUDIES, SITE, u } from '../../../lib/site'
 import { linkFor } from '../../../lib/growth'
 import { CASE_CONTENT } from '../../../lib/content'
+import { portfolio, portfolioPath, websiteSchema } from '../../../lib/automotive-portfolio'
 import { breadcrumbSchema } from '../../../lib/schema'
 import CaseStudyTemplate from '../../../components/site/CaseStudyTemplate'
 import JsonLd from '../../../components/seo/JsonLd'
@@ -47,7 +48,12 @@ export default async function CaseStudyPage({ params }) {
   // Services this project used, the industry hub it proves, then sibling studies
   const services = (study.services || []).map(linkFor).filter(Boolean)
   const hub = study.industryHub && linkFor(study.industryHub)
+  const project = portfolio.find(p => p.work === slug)
   const related = [
+    ...(project ? [
+      { label: 'Website design and results', href: project.report + '#website' },
+      { label: 'Compare automotive websites', href: portfolioPath },
+    ] : []),
     ...(hub ? [{ label: hub.label, href: hub.href }] : []),
     ...CASE_STUDIES.filter(x => x.slug !== slug).slice(0, 2).map(x => ({ label: x.title, href: u.work(x.slug) })),
     { label: 'Google Ads management', href: '/google-ads-management' },
@@ -57,6 +63,7 @@ export default async function CaseStudyPage({ params }) {
   return (
     <>
       <CaseStudyTemplate breadcrumb={breadcrumb} study={study} content={content} related={related} services={services} />
+      {project && <JsonLd data={websiteSchema(project)} />}
       <JsonLd data={breadcrumbSchema(breadcrumb.map(b => ({ name: b.name, path: b.href })))} />
     </>
   )

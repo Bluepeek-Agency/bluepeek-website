@@ -501,7 +501,7 @@ export default function DescentFilm() {
             <h1 className="t-display">Websites that land.<span>Gold Coast web design by Bluepeek.</span></h1>
             <div className="bp-film-actions">
               <a href="#contact" className="t-pill t-pill--solid" onClick={(e) => { e.preventDefault(); openEnquire('New website or redesign') }}>Get a free quote <span aria-hidden="true">→</span></a>
-              <a href="#work" className="t-pill t-pill--line">See our work</a>
+              <a href="/work/automotive" className="t-pill t-pill--line">Auto trade sites</a>
             </div>
           </div>
           {CHAPTERS.map((c) => (

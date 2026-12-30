@@ -148,3 +148,42 @@ for (const path of ['/work','/work/superior-garage','/industries/mechanics',hub,
   assert.ok(links(main(path)).includes(mechanicsPath + '#workshop-results'),path)
 }
 console.log('Verified monthly offers, 15 CSV records, eight workshop results and five referral paths.')
+
+const portfolioPath = '/work/automotive'
+const jsonNodes = path => [...page(path).matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m => JSON.parse(m[1]))
+const list = jsonNodes(portfolioPath).find(n => n['@type'] === 'CollectionPage').mainEntity
+assert.equal(list.numberOfItems, 31)
+assert.equal(list.itemListElement.length, 31)
+assert.equal((main(portfolioPath).match(/<article\b/g) || []).length, 31)
+assert.ok(sitemap.includes(base + portfolioPath) && index.includes(base + portfolioPath))
+assert.ok(page(portfolioPath).includes('rel="canonical" href="' + base + portfolioPath + '"'))
+assert.deepEqual(new Set(list.itemListElement.map(x => x.url)), new Set(stories.map(p => base + p)))
+for (const path of ['/', '/work', hub, mechanicsPath]) assert.ok(links(main(path)).includes(portfolioPath), path)
+for (const path of [hub, mechanicsPath]) assert.match(jsonNodes(path).find(n => n['@type'] === 'Service').audience.name, /mechanics/i)
+const sites = new Set()
+const states = new Set()
+for (const [i, entry] of list.itemListElement.entries()) {
+  const report = entry.url.slice(base.length)
+  const website = jsonNodes(report).find(n => n['@id'] === entry.item['@id'])
+  assert.equal(website['@type'], 'WebSite')
+  assert.equal(website.creator['@id'], base + '/#organization')
+  assert.equal(website.url, entry.item.url)
+  assert.equal(website.subjectOf.url, entry.url)
+  assert.equal(entry.position, i + 1)
+  assert.ok(links(main(portfolioPath)).includes(report) && links(main(report)).includes(portfolioPath))
+  assert.ok(main(report).includes('id="website"') && main(report).includes('href="' + website.url + '"'))
+  assert.ok(website.image.startsWith(base + '/') && read('public' + website.image.slice(base.length)).length > 0)
+  sites.add(website.url)
+  states.add(website.about.address.addressRegion)
+}
+assert.equal(sites.size, 31)
+assert.equal(states.size, 5)
+console.log('Verified all 31 portfolio entries, creator credits, live domains, images and links across five states.')
+for (const slug of ['superior-garage', 'ae-ac-service-center', 'attention-detailing', 'airborne-suspension-mechanical']) {
+  const path = '/work/' + slug
+  assert.ok(links(main(path)).includes(portfolioPath), path)
+  const record = jsonNodes(path).find(n => n.creator && sites.has(n.url))
+  assert.ok(record && links(main(path)).includes(record['@id'].slice(base.length)), path)
+}
+assert.ok(main(mechanicsPath).includes('id="audit"'))
+console.log('Verified four case studies against their individual project reports.')

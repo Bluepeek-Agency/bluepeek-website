@@ -13,6 +13,7 @@ import JsonLd from '../../../components/seo/JsonLd'
 import ContentBlocks from '../../../components/site/ContentBlocks'
 import RichText, { plainText } from '../../../components/site/RichText'
 import { INDUSTRY_PAGES, TRADE_WEBSITES } from '../../../lib/pages'
+import { portfolio, portfolioPath, checked, websiteSchema } from '../../../lib/automotive-portfolio'
 import { linkFor } from '../../../lib/growth'
 
 function ProjectPreview({ id }) {
@@ -63,7 +64,8 @@ export default async function BlogArticlePage({ params }) {
   const path = `/blog/${slug}`
   const service = post.primaryService && linkFor(post.primaryService)
   const client = post.client
-  const autoProject = client && INDUSTRY_PAGES['auto-trades'].clientIds.includes(client.id)
+  const autoProject = client && portfolio.find(p => p.id === client.id)
+  const updated = autoProject && (!post.updated || post.updated < checked) ? checked : post.updated
   const tradeLinks = autoProject ? [
     ...Object.values(TRADE_WEBSITES), INDUSTRY_PAGES['smash-repairs'], INDUSTRY_PAGES['tyres-and-4wd'], INDUSTRY_PAGES['auto-trades'],
   ].filter(p => p.clientIds.includes(client.id)).map(p => linkFor(p.slug)) : []
@@ -100,7 +102,7 @@ export default async function BlogArticlePage({ params }) {
 
           <p className="text-base leading-relaxed mb-5" style={{ color: 'var(--text)' }}>
             Published by <Link className="bp-inline-link" href="/about">Bluepeek</Link>, the Gold Coast studio run by co-founders Jac Thomas-Rees and Zach Colville.
-            {post.updated && post.updated !== post.date && <> Updated <time dateTime={post.updated}>{new Date(post.updated).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}</time>.</>}
+            {updated && updated !== post.date && <> Updated <time dateTime={updated}>{new Date(updated).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}</time>.</>}
           </p>
 
           <h1 className="text-3xl md:text-5xl font-bold tracking-tight leading-[1.1] mb-6" style={{ color: 'var(--ink)' }}>
@@ -130,6 +132,17 @@ export default async function BlogArticlePage({ params }) {
                 </p>
               </div>
             </aside>
+          )}
+
+          {autoProject && (
+            <section id="website" className="bp-article mb-10">
+              <p className="text-sm font-semibold mb-2">Website by Bluepeek · {client.name}</p>
+              <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-4" style={{ color: 'var(--ink)' }}>{autoProject.title}</h2>
+              <p>{autoProject.detail}</p>
+              <p className="mt-4"><a className="bp-inline-link" href={autoProject.action}>Try this feature on the live site ↗</a></p>
+              <p className="mt-3 text-sm">We checked the BluePeek credit on the <a className="bp-inline-link" href={client.url}>{client.name} homepage</a> on 31 December 2026. Results below cover the original reporting period.</p>
+              <Link className="bp-inline-link inline-block mt-4" href={portfolioPath}>Compare all 31 automotive websites</Link>
+            </section>
           )}
 
           <div className="space-y-10 bp-article">
@@ -228,7 +241,8 @@ export default async function BlogArticlePage({ params }) {
       <SiteFooter />
       <EnquireWidget />
 
-      <JsonLd data={articleSchema({ title: post.title, description: post.description, path, datePublished: post.date, dateModified: post.updated, client })} />
+      <JsonLd data={articleSchema({ title: post.title, description: post.description, path, datePublished: post.date, dateModified: updated, client })} />
+      {autoProject && <JsonLd data={websiteSchema(autoProject)} />}
       {post.faqs?.length > 0 && <JsonLd data={faqSchema(post.faqs.map(f => ({ q: f.q, a: plainText(f.a) })))} />}
       <JsonLd data={breadcrumbSchema(breadcrumb)} />
     </>

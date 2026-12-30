@@ -76,6 +76,9 @@ export default function MoneyPageTemplate({ page, breadcrumb }) {
 
         <div className="bp-mp-wrap bp-mp-body">
           <AutomotiveWork slug={page.slug} />
+          {(page.slug === 'auto-trades' || preview === 'workshop') && (
+            <p><Link className="bp-inline-link" href="/work/automotive">Compare 31 mechanic and auto trade websites</Link> by workshop type, location and the way customers book or request a quote.</p>
+          )}
           {preview === 'workshop' && <WorkshopResults records={workshopRecords} download={dataFile} />}
           {preview && <JobPreview type={preview} />}
           {page.sections.map((s, i) => (

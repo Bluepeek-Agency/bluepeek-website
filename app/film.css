@@ -98,6 +98,7 @@
 .bp-header--film .bp-desktop-nav a:hover{color:#c8d4ff}
 
 @media (max-width:760px){
+  .bp-film-actions .t-pill{padding:0 15px}
   .bp-film-proof{grid-template-columns:1fr 1fr;gap:16px}
   .bp-film-proof-3{display:none!important}
   .bp-film-proof .t-display{font-size:22px}
