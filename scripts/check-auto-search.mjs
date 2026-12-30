@@ -14,7 +14,7 @@ assert.equal(new Set(sitemap).size, sitemap.length, 'Duplicate sitemap URL')
 const index = read('public/llms.txt')
 const hub = '/industries/auto-trades'
 const trades = ['/car-detailing-websites', '/websites-for-mechanics', '/industries/smash-repairs', '/industries/tyres-and-4wd']
-const articles = ['automotive-website-examples','automotive-website-cost-australia','car-detailing-website-checklist','workshop-online-booking','google-maps-for-auto-trades','choosing-an-automotive-web-designer'].map(s => '/blog/' + s)
+const articles = ['automotive-website-enquiries', 'automotive-website-examples','automotive-website-cost-australia','car-detailing-website-checklist','workshop-online-booking','google-maps-for-auto-trades','choosing-an-automotive-web-designer'].map(s => '/blog/' + s)
 const paths = [hub, ...trades, ...articles]
 const stories = links(main(hub).split('id="local-clients"')[1].split('</section>')[0]).filter(p => p.startsWith('/blog/'))
 assert.equal(new Set(stories).size, 32)

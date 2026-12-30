@@ -134,7 +134,7 @@ export default async function BlogArticlePage({ params }) {
 
           <div className="space-y-10 bp-article">
             {post.sections.map((s, i) => (
-              <section key={i}>
+              <section key={i} id={s.id}>
                 <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-4" style={{ color: 'var(--ink)' }}>{s.h2}</h2>
                 {s.exampleId && <ProjectPreview id={s.exampleId} />}
                 <ContentBlocks block={s} />
