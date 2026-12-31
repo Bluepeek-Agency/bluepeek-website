@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { SITE } from '../../lib/site'
+import { PLANS } from '../../lib/plans'
+import { REVIEW_AGG, REVIEWS_SOURCE_URL } from '../../lib/reviews'
 import { aboutPageSchema, breadcrumbSchema } from '../../lib/schema'
 import SiteHeader from '../../components/site/SiteHeader'
 import SiteFooter from '../../components/site/SiteFooter'
@@ -44,7 +46,7 @@ export default function AboutPage() {
             <section>
               <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-4" style={{ color: 'var(--ink)' }}>Who we are</h2>
               <p className="text-base leading-relaxed mb-4" style={{ color: 'var(--text)' }}>
-                Bluepeek is a Gold Coast-based web design and AI automation studio. Our four-person team includes founders Jac Thomas-Rees and Zach Colville, who work directly with local business owners across Australia.
+                Bluepeek is a Gold Coast-based web design and AI automation studio. It is owned and run by its founders, Jac Thomas-Rees and Zach Colville, who work directly with local business owners across Australia.
               </p>
               <p className="text-base leading-relaxed" style={{ color: 'var(--text)' }}>
                 We started in Perth building sites for local businesses. Our <Link className="bp-inline-link" href="/industries/auto-trades">31 automotive projects</Link> include <Link className="bp-inline-link" href="/websites-for-mechanics">mechanic workshops</Link>, <Link className="bp-inline-link" href="/car-detailing-websites">detailers and coating studios</Link>, panel beaters and 4WD specialists. See <Link className="bp-inline-link" href="/blog/automotive-website-examples">five website examples</Link> with screenshots, dates and enquiry counts.
@@ -89,10 +91,29 @@ export default function AboutPage() {
             <section>
               <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-4" style={{ color: 'var(--ink)' }}>How we work</h2>
               <p className="text-base leading-relaxed mb-4" style={{ color: 'var(--text)' }}>
-                Bluepeek builds premium-quality websites without big-agency prices. Our usual turnaround is one week once the content and access are ready. Custom integrations can take longer. There are no lock-in contracts, and clients own their website, domain and content outright - they can take it elsewhere at any time.
+                Bluepeek builds premium-quality websites without big-agency prices. Most straightforward sites go live in one to two weeks once the content and access are ready. Custom integrations can take longer. There are no lock-in contracts, and clients own their website, domain and content outright - they can take it elsewhere at any time.
               </p>
               <p className="text-base leading-relaxed" style={{ color: 'var(--text)' }}>
-                Bluepeek holds a 5.0-star rating on Google.
+                Bluepeek is rated {REVIEW_AGG.ratingValue} on Google from {REVIEW_AGG.reviewCount} reviews, checked 31 December 2026. <a className="bp-inline-link" href={REVIEWS_SOURCE_URL} target="_blank" rel="noopener noreferrer">Read the reviews on Google</a>.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-4" style={{ color: 'var(--ink)' }}>What it costs</h2>
+              <ul className="space-y-3 text-base mb-4" style={{ color: 'var(--text)' }}>
+                {PLANS.map((p) => (
+                  <li key={p.name}><strong>{p.name}, A${p.monthly} a month.</strong> {p.detail}</li>
+                ))}
+              </ul>
+              <p className="text-base leading-relaxed" style={{ color: 'var(--text)' }}>
+                There is no setup fee and no minimum term. The first month is due at signup, and ad spend is separate. We confirm the scope in writing before work starts.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-4" style={{ color: 'var(--ink)' }}>Where we are</h2>
+              <p className="text-base leading-relaxed" style={{ color: 'var(--text)' }}>
+                We are based in {SITE.suburb}, {SITE.region} {SITE.postcode}, between Southport and Nerang. We build for businesses across the <Link className="bp-inline-link" href="/website-design-gold-coast">Gold Coast</Link>, <Link className="bp-inline-link" href="/website-design-brisbane">Brisbane</Link>, Perth and the rest of Australia, mostly by phone, video and email.
               </p>
             </section>
 

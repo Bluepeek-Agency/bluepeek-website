@@ -3,7 +3,7 @@ import { createContext, useEffect, useState } from 'react'
 import { REVIEW_AGG, REVIEWS, REVIEWS_SOURCE_URL } from '../lib/reviews'
 import { parseReviewFeed, REVIEWS_FEED_URL } from '../lib/review-feed'
 
-const fallback = { ...REVIEW_AGG, reviews: REVIEWS, mapsUrl: REVIEWS_SOURCE_URL, checkedAt: '2026-11-08' }
+const fallback = { ...REVIEW_AGG, reviews: REVIEWS, mapsUrl: REVIEWS_SOURCE_URL, checkedAt: '2026-12-31' }
 export const ReviewContext = createContext(fallback)
 
 // Share one feed between every score and quote; keep last success on failures.
